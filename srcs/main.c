@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/07 20:49:52 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/15 10:41:00 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/17 09:52:50 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,34 +28,6 @@ int	init_mlx(t_scene *scene)
 	_line_length = &(scene->line_length);
 	scene->addr = mlx_get_data_addr(scene->img, _bpp, _line_length, _endian);
 	return (0);
-}
-
-t_shape*	init_selected_obj()
-{
-	t_shape*	shape;
-
-	shape = malloc(sizeof(t_shape));
-	if (!shape)
-		return (NULL);
-	shape->cylinder = NULL;
-	shape->sphere = NULL;
-	shape->plane = NULL;
-	return (shape);
-}
-
-t_hit_pt*	init_hit_pt()
-{
-	t_hit_pt*	hit_pt;
-
-	hit_pt = malloc(sizeof(t_hit_pt));
-	if (!hit_pt)
-		return (NULL);
-	hit_pt->distance = -1;
-	hit_pt->shape = init_selected_obj();
-	hit_pt->type = -1;
-	hit_pt->pt = vec3_create(0, 0, 0);
-	hit_pt->normal_vec = vec3_create(0, 0, 0);
-	return (hit_pt);
 }
 
 int	add_data(int argc, char **argv, t_scene *scene)
@@ -90,17 +62,9 @@ int	main(int argc, char **argv)
 {
 	t_scene	scene;
 
-	srand(time(NULL));   // dudejjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
 	add_data(argc, argv, &scene);
-	// print_data(scene.data);
-	// mute_arg(argc, argv);
 	init_mlx(&scene);
-	// print_direction();
-	// draw_some_plane(&scene);
-	// draw_some_cylinder(&scene);
-	// draw_some_sphere(&scene);
 	render_scene(&scene);
-    // Free memory
 	mlx_put_image_to_window(scene.mlx, scene.win, scene.img, 0, 0);
 	run_hook_cycle(scene);
 	return (0);

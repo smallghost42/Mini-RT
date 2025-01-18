@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 15:42:11 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/15 08:34:29 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/17 09:34:24 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,14 +27,9 @@ float   quadratic_solution(float params[5], t_vec3 vec[3], t_ray ray, float h)
     m[0] += tmp;
     m[1] = vec3_dot_product(ray.direction, vec3_scalar_mult(vec[1], x[1]));
     m[1] += tmp;
-    if (x[0] > 0 && m[0] >= -h &&  m[0] <= h)
+    if (x[0] > 0 && m[0] >= -h * 0.5 &&  m[0] <= h * 0.5)
         distance = x[0];
-    // else if (x[1] > 0 && m[1] >= -h &&  m[1] <= h)
-    // {
-    //     if (distance < 0 || x[1] < distance)
-    //         distance = x[1];
-    // }
-   else if (x[1] > 0 && m[1] >= -h &&  m[1] <= h)
+    if (x[1] > 0 && m[1] >= -h * 0.5 &&  m[1] <= h * 0.5)
     {
         if (distance < 0 || x[1] < distance)
             distance = x[1];
@@ -49,7 +44,7 @@ float   cylinder_quadratic(t_vec3 vec[2], float  params[2], t_ray ray)
     t_vec3  oc;
     t_vec3  q_params[3];
     float   distance;
-    float   quadratic_params[5]; //a, b, c , discriminant, root of discriminant
+    float   quadratic_params[5];
 
     oc = vec3_substract(ray.origin, vec[0]);
     quadratic_params[0] = vec3_dot_product(ray.direction, ray.direction);
@@ -62,7 +57,7 @@ float   cylinder_quadratic(t_vec3 vec[2], float  params[2], t_ray ray)
     quadratic_params[2] -= powf(vec3_dot_product(oc, vec[1]), 2.0);
     quadratic_params[3] = quadratic_params[1] * quadratic_params[1];
     quadratic_params[3] -= 4.0 * quadratic_params[0] * quadratic_params[2];
-    if (quadratic_params[3] < 0)
+    if (quadratic_params[3] < 0 || fabs(quadratic_params[0]) < 1e-6)
         return (-1);
     quadratic_params[4] = sqrt(quadratic_params[3]);
     q_params[0] = vec[0];
@@ -75,8 +70,8 @@ float   cylinder_quadratic(t_vec3 vec[2], float  params[2], t_ray ray)
 float   cylinder_ray_hit_distance(t_ray ray, t_cylinder* cylinder)
 {
     float   distance;
-    t_vec3  cylinder_vec[2]; //center, axis_vec
-    float   cylinder_params[2]; //radius, height
+    t_vec3  cylinder_vec[2];
+    float   cylinder_params[2];
 
     cylinder_vec[0] = cylinder->center;
     cylinder_vec[1] = cylinder->orientation;

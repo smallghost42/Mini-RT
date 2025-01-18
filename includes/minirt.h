@@ -6,13 +6,17 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/01 22:48:54 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/15 12:08:17 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/17 10:06:52 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef INCLUDE_H
 
 # define INCLUDE_H
+
+// # define WIN_WIDTH 720
+
+// # define WIN_HEIGHT 480
 
 # define WIN_WIDTH 1366
 
@@ -44,10 +48,6 @@
 
 # include "parser.h"
 
-#include "test.h" //////////////////////to delete
-
-#include <time.h> //gykjhfgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
-
 typedef struct s_hit_pt
 {
     t_shape *shape;
@@ -74,18 +74,15 @@ typedef struct s_scene
 }	t_scene;
 
 int render_scene(t_scene *scene);
-
+void	reset_img(t_scene *scene);
+float	get_object_distance(t_data* data, t_ray ray, t_shape** visible_object);
 //shape
 t_vec3  ray_intersection_pt(t_ray ray, float distance);
 t_vec3  pt_to_lightvec(t_light  *light, t_ray ray, t_hit_pt *hit_pt);
-t_vec3  sp_pt_to_lightvec(t_vec3 light_pos, t_ray ray, float distance);
-int		get_shade_lighting(t_data *data, t_ray ray, t_hit_pt *hit_pt);
-t_vec3  get_ray_direction0(float coord[2], t_camera *camera);
-
+int		get_shade_lighting(t_data *data, t_ray ray, t_hit_pt *hit_pt, float sh_coef);
 
 //sphere
 float   sphere_ray_hit_distance(t_ray ray, t_vec3 center, float radius);
-float   sphere_sray_hit_distance(t_ray ray, t_vec3 center, float radius);
 t_vec3  sphere_normal_vec(t_ray ray, float distance, t_sphere* sphere);
 
 //plane
@@ -114,5 +111,15 @@ t_vec3  rotate_z(t_vec3 u, float angle);
 t_vec3  translate_x(t_vec3 u, float k);
 t_vec3  translate_y(t_vec3 u, float k);
 t_vec3  translate_z(t_vec3 u, float k);
+
+
+//init var
+t_shape*	init_selected_obj();
+t_hit_pt*	init_hit_pt();
+void        free_hit_pt(t_hit_pt* hit_pt);
+
+//ray
+t_vec3  get_ray_direction(float coord[2], t_camera *camera);
+t_ray	visibility_ray(t_data* data, int coord[2]);
 
 #endif

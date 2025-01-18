@@ -4,11 +4,11 @@ OBJS = ${SRCS:.c=.o}
 
 NAME = libft.a
 
-CC = cc
+CC = gcc
 
 RM = rm -f
 
-CFLAGS = -Wall -Wextra -Werror -fPIE
+CFLAGS = -Wall -Wextra -Werror
 
 .c.o:
 			${CC} ${CFLAGS} -c $< -o ${<:.c=.o}
