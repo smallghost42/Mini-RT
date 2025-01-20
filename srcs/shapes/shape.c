@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 08:44:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/20 15:09:12 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/20 14:45:37 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,6 +97,7 @@ int get_colorss(t_hit_pt* hit_pt)
 int get_shade_lighting(t_data *data, t_ray ray, t_hit_pt *hit_pt, float sh_coef)
 {
     t_vec3  lightvec;
+    float   ambient_coef;
     float   shade_coef;
     float   bright_coef;
     int     obj_type;
@@ -109,10 +110,12 @@ int get_shade_lighting(t_data *data, t_ray ray, t_hit_pt *hit_pt, float sh_coef)
     //to color-> t_color
     int color = get_colorss(hit_pt);
     int *trgb = get_trgb_from_color(color);
+    ambient_coef = data->ambient_lightning->lightning_ratio;
+    t_color ambient_color = data->ambient_lightning->color;
     trgb[0] = 1;
-    trgb[1] = fmin(255 * shade_coef + trgb[1] * bright_coef + trgb[1] * 0.2, 255) * sh_coef;
-    trgb[2] = fmin(255 * shade_coef + trgb[2] * bright_coef + trgb[1] * 0.2, 255) * sh_coef;
-    trgb[3] = fmin(255 * shade_coef + trgb[3] * bright_coef + trgb[1] * 0.2, 255) * sh_coef;
+    trgb[1] = fmin(255 * shade_coef + trgb[1] * bright_coef + trgb[1] * ambient_coef, 255) * sh_coef;
+    trgb[2] = fmin(255 * shade_coef + trgb[2] * bright_coef + trgb[2] * ambient_coef, 255) * sh_coef;
+    trgb[3] = fmin(255 * shade_coef + trgb[3] * bright_coef + trgb[3] * ambient_coef, 255) * sh_coef;
     color = get_color_from_trgb(1, trgb[1], trgb[2], trgb[3]);
     free(trgb);
     return (color);

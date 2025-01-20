@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/08 07:40:16 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/20 15:09:12 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/20 14:36:43 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,6 @@ void	update_hit_pt(t_hit_pt** hit_pt, float distance, t_ray ray)
 	if (shape->plane)
 	{
 		(*hit_pt)->type = 0;
-		// (*hit_pt)->normal_vec = shape->plane->orientation;
 		(*hit_pt)->normal_vec = vec3_get_normalize(shape->plane->orientation);
 	}
 	else if (shape->sphere)

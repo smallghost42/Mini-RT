@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 09:13:48 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/20 15:09:12 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/20 15:06:59 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,27 @@ int sphere_shadow(t_sphere* spheres, t_ray ray, float distance, t_shape* shape)
         if (d > EPSILON && d < distance)
             return (1);
         spheres = spheres->next;
+    }
+    return (0);
+}
+
+int plane_shadow(t_plane* planes, t_ray ray, float distance, t_shape* shape)
+{
+    float    d;
+    t_plane* plane_next;
+
+    while (planes)
+    {
+		if (shape->plane != NULL && shape->plane == planes)
+        	planes = planes->next;
+		if (planes == NULL)
+			break;
+        d = plane_ray_hit_distance(ray, planes->center, planes->orientation);
+        if (d > EPSILON && d < distance)
+        {
+            return (1);
+        }
+        planes = planes->next;
     }
     return (0);
 }
@@ -64,6 +85,7 @@ int	obj_is_shadowed(t_data* data, t_ray ray, float distance, t_shape *s)
 	t_shape*	shape;
 
 	shape = data->shape;
+	// shape_shadow[0] = plane_shadow(shape->plane, ray, distance, s);
 	shape_shadow[0] = 0;
 	shape_shadow[1] = sphere_shadow(shape->sphere, ray, distance, s);
 	shape_shadow[2] = cylinder_shadow(shape->cylinder, ray, distance, s);

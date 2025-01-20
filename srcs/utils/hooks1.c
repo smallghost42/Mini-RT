@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 09:20:15 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/17 09:54:31 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/20 14:47:00 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,11 +66,11 @@ int translate_shape(t_scene *scene, t_vec3 (*f)(t_vec3, float), float param)
         new_pos = f(select_obj->cylinder->center, param);
         select_obj->cylinder->center = new_pos;
     }
-    // else if (select_obj->plane)
-    // {
-    //     new_pos = f(select_obj->plane->center, param);
-    //     select_obj->plane->center = new_pos;
-    // }
+    else if (select_obj->plane)
+    {
+        new_pos = f(select_obj->plane->center, param);
+        select_obj->plane->center = new_pos;
+    }
 	reset_img(scene);
     return (0);
 }
@@ -88,11 +88,11 @@ int rotate_shape(t_scene *scene, t_vec3 (*f)(t_vec3, float), float param)
         new_orientation = f(select_obj->cylinder->orientation, param);
         select_obj->cylinder->orientation = new_orientation;
     }
-    // else if (select_obj->plane)
-    // {
-    //     new_orientation = f(select_obj->plane->orientation, param);
-    //     select_obj->plane->orientation = new_orientation;
-    // }
+    else if (select_obj->plane)
+    {
+        new_orientation = f(select_obj->plane->orientation, param);
+        select_obj->plane->orientation = new_orientation;
+    }
 	reset_img(scene);
     return (0);
 }
