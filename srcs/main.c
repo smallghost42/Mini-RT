@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/07 20:49:52 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/17 09:52:50 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/20 14:21:18 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ int	init_mlx(t_scene *scene)
 int	add_data(int argc, char **argv, t_scene *scene)
 {
 	t_data	*data;
-	int		is_error_in_parsing;	
+	int		is_error_in_parsing;
 
 	if (argc != 2)
 	{

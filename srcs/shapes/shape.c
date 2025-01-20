@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 08:44:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/17 10:06:32 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/20 15:09:12 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ t_vec3  pt_to_lightvec(t_light  *light, t_ray ray, t_hit_pt *hit_pt)
     distance = hit_pt->distance;
     light_pos = light->position;
     intersected_pt = ray_intersection_pt(ray, distance);
-    return (vec3_normalize(vec3_substract(light_pos, intersected_pt)));
+    return (vec3_get_normalize(vec3_substract(light_pos, intersected_pt)));
 }
 
 float   get_diffuse_brightness(t_vec3 lightvec, t_vec3 normal_vec)
@@ -56,7 +56,7 @@ float   get_shiness(t_vec3 lightvec, t_vec3 normal_vec, t_ray ray, int type)
     coef = 0.5;
     shiness_coef = 128.0;
     halfway_vec = vec3_add(lightvec, vec3_scalar_mult(ray.direction, -1));
-    halfway_vec = vec3_normalize(halfway_vec);
+    halfway_vec = vec3_get_normalize(halfway_vec);
     shiness = vec3_dot_product(normal_vec, halfway_vec);
     shiness = fmax(shiness, 0.1);
     shiness = powf(shiness, shiness_coef);
@@ -65,20 +65,33 @@ float   get_shiness(t_vec3 lightvec, t_vec3 normal_vec, t_ray ray, int type)
 
 int get_colorss(t_hit_pt* hit_pt)
 {
-    int     color;
+    t_color     color;
+    int c;
     t_shape *shape;
 
-    color = 0;
+    c = 0;
     shape = hit_pt->shape;
     if (!shape)
         return (0);
     if (shape->plane)
+    {
         color = shape->plane->color;
+    c = get_color_from_trgb(1, color.r, color.g, color.b); 
+
+    }
     else if (shape->sphere)
+    {
         color = shape->sphere->color;
+    c = get_color_from_trgb(1, color.r, color.g, color.b); 
+
+    }
     else if (shape->cylinder)
+    {
         color = shape->cylinder->color;
-    return (color);
+    c = get_color_from_trgb(1, color.r, color.g, color.b); 
+
+    }
+    return (c);
 }
 
 int get_shade_lighting(t_data *data, t_ray ray, t_hit_pt *hit_pt, float sh_coef)

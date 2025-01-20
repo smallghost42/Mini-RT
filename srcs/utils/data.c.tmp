@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 08:27:05 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/07 09:14:13 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/20 15:08:29 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ typedef struct s_data
 typedef struct s_sphere
 {
 	t_vec3 center;
-	double diameter;
+	double radius;
 	int color;
 	struct s_sphere *next;
 } t_sphere;
@@ -51,7 +51,7 @@ typedef struct s_cylinder
 {
 	t_vec3 center;
 	t_vec3 orientation;
-	double diameter;
+	double radius;
 	double height;
 	int color;
 	struct s_cylinder *next;
@@ -92,7 +92,7 @@ void    print_cylinder(t_cylinder *cylinder)
     vec3_print(cylinder->center);
     printf("orientation:\n");
     vec3_print(cylinder->orientation);
-    printf("diameter = %f and height = %f and color = %d\n", cylinder->diameter, cylinder->height, cylinder->color);
+    printf("radius = %f and height = %f and color = %d\n", cylinder->radius, cylinder->height, cylinder->color);
 }
 
 void    print_sphere(t_sphere *sphere)
@@ -100,7 +100,7 @@ void    print_sphere(t_sphere *sphere)
     printf("-----------------------------\n");
     printf("center:\n");
     vec3_print(sphere->center);
-    printf("diameter = %f and color = %d\n", sphere->diameter, sphere->color);
+    printf("radius = %f and color = %d\n", sphere->radius, sphere->color);
 }
 
 

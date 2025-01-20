@@ -6,16 +6,16 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/07 13:28:27 by ferafano          #+#    #+#             */
-/*   Updated: 2025/01/07 10:23:55 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/20 15:04:10 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parser.h"
 
-int ft_valid_int(const char *str)
+int	ft_valid_int(const char *str)
 {
-	int i;
-	long tmp;
+	int		i;
+	long	tmp;
 
 	i = 0;
 	if (str[i] == '\0')
@@ -36,10 +36,10 @@ int ft_valid_int(const char *str)
 		return (1);
 }
 
-int ft_atoi(const char *nptr)
+int	ft_atoi(const char *nptr)
 {
-	int paire;
-	int nb;
+	int	paire;
+	int	nb;
 
 	nb = 0;
 	paire = nb;
@@ -62,6 +62,32 @@ int ft_atoi(const char *nptr)
 	if (!(paire % 2))
 		return (nb);
 	return (-nb);
+}
+
+int	is_valid_float(char *str, int x)
+{
+	int	dot;
+	int	after;
+	int	i;
+
+	dot = 0;
+	after = 0;
+	i = 0;
+	while (str[i] != '\0')
+	{
+		if (str[i] == '.')
+			dot++;
+		else if (i == 0 && str[1] != '\0' && (str[i] == '-' || str[i] == '+'))
+			;
+		else if (!isdigit(str[i]))
+			return (1);
+		else if (dot == 1)
+			after++;
+		i++;
+	}
+	if (dot > 1 || after > x)
+		return (1);
+	return (0);
 }
 
 double ft_atof(const char *str)
@@ -97,35 +123,4 @@ double ft_atof(const char *str)
 	if (neg)
 		return (-result);
 	return (result);
-}
-int is_valid_float(char *str, int x)
-{
-	int dot;
-	int after;
-	int i;
-	dot = 0;
-	after = 0;
-	i = 0;
-	x = 5;
-	while (str[i] != '\0')
-	{
-		if (str[i] == '.')
-		{
-			dot++;
-			if (dot > x)
-				return (1);
-		}
-		else if (i == 0 && str[1] != '\0' && (str[i] == '-' || str[i] == '+'))
-			;
-		else if (!isdigit(str[i]))
-			return (1);
-		else if (dot == 1)
-		{
-			after++;
-			if (after > x)
-				return (1);
-		}
-		i++;
-	}
-	return (0);
 }

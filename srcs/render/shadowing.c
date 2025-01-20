@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 09:13:48 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/17 09:55:43 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/20 15:09:12 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int sphere_shadow(t_sphere* spheres, t_ray ray, float distance, t_shape* shape)
 		if (spheres == NULL)
 			break;
         center = spheres->center;
-        radius = spheres->diameter / 2.0;
+        radius = spheres->radius;
         d = sphere_ray_hit_distance(ray, center, radius);
         if (d > EPSILON && d < distance)
             return (1);
@@ -86,7 +86,7 @@ int is_obj_shadowed(t_data* data, t_ray ray, t_hit_pt** hit_pt)
     lightvec = vec3_substract(light->position, (*hit_pt)->pt);
     ray_2.origin = (*hit_pt)->pt;
     ray_2.direction = vec3_substract(light->position, (*hit_pt)->pt);
-    if (obj_is_shadowed(data, ray_2, vec3_norm(lightvec), (*hit_pt)->shape))
+    if (obj_is_shadowed(data, ray_2, vec3_get_norm(lightvec), (*hit_pt)->shape))
         return (1);
     return (0);
 }

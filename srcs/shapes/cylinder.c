@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 15:42:11 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/17 09:34:24 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/20 15:09:12 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ float   cylinder_ray_hit_distance(t_ray ray, t_cylinder* cylinder)
 
     cylinder_vec[0] = cylinder->center;
     cylinder_vec[1] = cylinder->orientation;
-    cylinder_params[0] = cylinder->diameter / 2.0;
+    cylinder_params[0] = cylinder->radius;
     cylinder_params[1] = cylinder->height;
     distance = cylinder_quadratic(cylinder_vec, cylinder_params, ray);
     return (distance);
@@ -104,11 +104,11 @@ t_vec3  cylinder_normal_vec(t_ray ray, t_cylinder* cylinder, float distance)
 
     cylinder_vec[0] = cylinder->center;
     cylinder_vec[1] = cylinder->orientation;
-    cylinder_params[0] = cylinder->diameter / 2.0;
+    cylinder_params[0] = cylinder->radius;
     cylinder_params[1] = cylinder->height;
     intersected_pt = ray_intersection_pt(ray, distance);
     m = cylinder_pt_height(ray, cylinder_vec, distance);
     res[0] = vec3_add(cylinder_vec[0], vec3_scalar_mult(cylinder_vec[1], m));
-    res[1] = vec3_normalize(vec3_substract(intersected_pt, res[0]));
+    res[1] = vec3_get_normalize(vec3_substract(intersected_pt, res[0]));
     return (res[1]);
 }

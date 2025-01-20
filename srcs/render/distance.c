@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 09:59:46 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/17 10:00:45 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/20 15:08:31 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ float	get_sphere_distance(t_sphere* sphere, t_ray ray, t_shape** visible_object)
 	min_distance = INFINITY;
 	if (!sphere)
 		return (INFINITY);
-	distance = sphere_ray_hit_distance(ray, sphere->center, sphere->diameter / 2.0);
+	distance = sphere_ray_hit_distance(ray, sphere->center, sphere->radius);
 	if (distance >= 0 && distance < min_distance)
 	{
 		min_distance = distance;
@@ -34,7 +34,7 @@ float	get_sphere_distance(t_sphere* sphere, t_ray ray, t_shape** visible_object)
 	while (sphere_next)
 	{
 		center = sphere_next->center;
-		radius = sphere_next->diameter / 2.0;
+		radius = sphere_next->radius;
 		distance = sphere_ray_hit_distance(ray, center, radius);
 		if (distance >= 0 && distance < min_distance)
 		{
@@ -84,7 +84,7 @@ float	get_cylinder_distance(t_cylinder* cylinder, t_ray ray, t_shape** visible_o
 	float		distance;
 	float		min_distance;
 	t_cylinder*	cylinder_next;
-	float		diameter;
+	float		radius;
 	float		height;
 	t_vec3		orientation;
 	t_vec3		center;
@@ -103,7 +103,7 @@ float	get_cylinder_distance(t_cylinder* cylinder, t_ray ray, t_shape** visible_o
 	{
 		center = cylinder_next->center;
 		orientation = cylinder_next->orientation;
-		diameter = cylinder_next->diameter;
+		radius = cylinder_next->radius;
 		height = cylinder_next->height;
 		distance = cylinder_ray_hit_distance(ray, cylinder_next);
 		if (distance >= 0 && distance < min_distance)

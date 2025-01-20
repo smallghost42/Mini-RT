@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 08:36:49 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/17 08:40:52 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/20 15:09:12 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ t_vec3  vec3_create(float x, float y, float z)
     return (vector);
 }
 
-float   vec3_norm(t_vec3 vector)
+float   vec3_get_norm(t_vec3 vector)
 {
     float   sum;
 
@@ -30,11 +30,11 @@ float   vec3_norm(t_vec3 vector)
     return (sqrt(sum));
 }
 
-t_vec3  vec3_normalize(t_vec3 vector)
+t_vec3  vec3_get_normalize(t_vec3 vector)
 {
     float   vector_norm;
 
-    vector_norm = vec3_norm(vector);
+    vector_norm = vec3_get_norm(vector);
     return (vec3_scalar_mult(vector, 1.0f / vector_norm));
 }
 

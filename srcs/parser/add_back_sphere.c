@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   add_back_sphere.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
+/*   By: ferafano <ferafano@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/15 11:22:53 by ferafano          #+#    #+#             */
-/*   Updated: 2024/12/23 11:21:24 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/16 09:46:00 by ferafano         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parser.h"
 
-t_sphere *lstlast_sphere(t_sphere *lst)
+t_sphere	*lstlast_sphere(t_sphere *lst)
 {
 	if (lst)
 	{
@@ -24,7 +24,7 @@ t_sphere *lstlast_sphere(t_sphere *lst)
 	return (0);
 }
 
-void add_back_sphere(t_sphere **lst, t_sphere *new)
+void	add_back_sphere(t_sphere **lst, t_sphere *new)
 {
 	if (lst)
 	{

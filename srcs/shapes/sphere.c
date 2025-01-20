@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 08:56:33 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/17 09:35:06 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/20 15:09:12 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,5 +45,5 @@ t_vec3  sphere_normal_vec(t_ray ray, float distance, t_sphere* sphere)
     t_vec3  intersected_pt;
 
     intersected_pt = ray_intersection_pt(ray, distance);
-    return (vec3_normalize(vec3_substract(intersected_pt, sphere->center)));
+    return (vec3_get_normalize(vec3_substract(intersected_pt, sphere->center)));
 }

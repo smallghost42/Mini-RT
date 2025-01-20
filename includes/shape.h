@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/23 11:17:27 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/17 09:47:48 by trazanad         ###   ########.fr       */
+/*   Updated: 2024/12/23 13:52:40 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@
 typedef struct s_sphere
 {
 	t_vec3 center;
-	double diameter;
-	int color;
+	double radius;
+	t_color color;
 	struct s_sphere *next;
 } t_sphere;
 
@@ -28,9 +28,9 @@ typedef struct s_cylinder
 {
 	t_vec3 center;
 	t_vec3 orientation;
-	double diameter;
+	double radius;
 	double height;
-	int color;
+	t_color color;
 	struct s_cylinder *next;
 } t_cylinder;
 
@@ -38,7 +38,7 @@ typedef struct s_plane
 {
 	t_vec3 center;
 	t_vec3 orientation;
-	int color;
+	t_color color;
 	struct s_plane *next;
 } t_plane;
 
