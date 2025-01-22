@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/01 22:48:54 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/17 10:06:52 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/22 13:15:34 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ typedef struct s_scene
 	t_hit_pt	*hit_pt;
 }	t_scene;
 
-int render_scene(t_scene *scene);
+int		render_scene(t_scene *scene);
 void	reset_img(t_scene *scene);
 float	get_object_distance(t_data* data, t_ray ray, t_shape** visible_object);
 //shape
@@ -121,5 +121,10 @@ void        free_hit_pt(t_hit_pt* hit_pt);
 //ray
 t_vec3  get_ray_direction(float coord[2], t_camera *camera);
 t_ray	visibility_ray(t_data* data, int coord[2]);
+
+//color
+int		join_color(t_color color);
+t_color	split_color(int color);
+t_color	color_scalar_mult(t_color color, float k);
 
 #endif

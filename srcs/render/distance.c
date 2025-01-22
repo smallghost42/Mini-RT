@@ -6,13 +6,12 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 09:59:46 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/20 15:08:31 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/22 13:30:03 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 
-   
 float	get_sphere_distance(t_sphere* sphere, t_ray ray, t_shape** visible_object)
 {
 	float		distance;

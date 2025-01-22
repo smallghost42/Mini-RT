@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 08:44:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/20 14:45:37 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/22 13:25:29 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,60 +63,99 @@ float   get_shiness(t_vec3 lightvec, t_vec3 normal_vec, t_ray ray, int type)
     return (shiness * coef);
 }
 
-int get_colorss(t_hit_pt* hit_pt)
+t_color get_hit_pt_color(t_hit_pt* hit_pt)
 {
     t_color     color;
-    int c;
     t_shape *shape;
 
-    c = 0;
     shape = hit_pt->shape;
+    color.t = 1;
+    color.r = 0;
+    color.g = 0;
+    color.b = 0;
     if (!shape)
-        return (0);
+        return (color);
     if (shape->plane)
-    {
         color = shape->plane->color;
-    c = get_color_from_trgb(1, color.r, color.g, color.b); 
-
-    }
     else if (shape->sphere)
-    {
         color = shape->sphere->color;
-    c = get_color_from_trgb(1, color.r, color.g, color.b); 
-
-    }
     else if (shape->cylinder)
-    {
         color = shape->cylinder->color;
-    c = get_color_from_trgb(1, color.r, color.g, color.b); 
+    return (color);
+}
 
-    }
-    return (c);
+t_color add_ambient_light(t_ambient_lightning *ambient_light, t_color obj_color)
+{
+    float   ratio;
+    t_color color;
+    t_color amb_color;
+
+    amb_color = ambient_light->color;
+    ratio = ambient_light->lightning_ratio;
+    color.r = obj_color.r * amb_color.r * ratio / 255.0;
+    color.g = obj_color.g * amb_color.g * ratio / 255.0;
+    color.b = obj_color.b * amb_color.b * ratio / 255.0;
+    return (color);
+}
+
+t_color add_diffuse_light(t_light* light, t_color obj_color, float brightness)
+{
+    float   ratio;
+    t_color color;
+    t_color light_color;
+
+    light_color = light->color;
+    ratio = light->brightness_ratio;
+    color.r = obj_color.r * light_color.r * ratio * brightness / 255.0;
+    color.g = obj_color.g * light_color.g * ratio * brightness / 255.0;
+    color.b = obj_color.b * light_color.b * ratio * brightness / 255.0;
+    return (color);
+}
+
+t_color add_specular_light(t_light* light, t_color obj_color, float shiness)
+{
+    float   ratio;
+    t_color color;
+    t_color light_color;
+
+    light_color = light->color;
+    ratio = light->brightness_ratio;
+    color.r = obj_color.r * light_color.r * ratio * shiness / 255.0;
+    color.g = obj_color.g * light_color.g * ratio * shiness / 255.0;
+    color.b = obj_color.b * light_color.b * ratio * shiness / 255.0;
+    return (color);
+}
+
+t_color join_shade_color(t_data *data, t_hit_pt *hit_pt, float shiness, float brightness)
+{
+    t_light  light;
+    t_color  rcolor;
+    t_color  new_color;
+    t_color  color[3];
+
+    rcolor = get_hit_pt_color(hit_pt);
+    color[0] = add_ambient_light(data->ambient_lightning, rcolor);
+    color[1] = add_diffuse_light(data->light, rcolor, brightness);
+    color[2] = add_specular_light(data->light, rcolor, shiness);
+    new_color.r = fmin(color[0].r + color[1].r + color[2].r, 255);
+    new_color.g = fmin(color[0].g + color[1].g + color[2].g, 255);
+    new_color.b = fmin(color[0].b + color[1].b + color[2].b, 255);
+    return (new_color);
 }
 
 int get_shade_lighting(t_data *data, t_ray ray, t_hit_pt *hit_pt, float sh_coef)
 {
+    t_color color;
     t_vec3  lightvec;
-    float   ambient_coef;
     float   shade_coef;
     float   bright_coef;
-    int     obj_type;
 
     shade_coef = 0;
     lightvec = pt_to_lightvec(data->light, ray, hit_pt);
-    obj_type = hit_pt->type;
     bright_coef = get_diffuse_brightness(lightvec, hit_pt->normal_vec);
-    shade_coef = get_shiness(lightvec, hit_pt->normal_vec, ray, obj_type);
-    //to color-> t_color
-    int color = get_colorss(hit_pt);
-    int *trgb = get_trgb_from_color(color);
-    ambient_coef = data->ambient_lightning->lightning_ratio;
-    t_color ambient_color = data->ambient_lightning->color;
-    trgb[0] = 1;
-    trgb[1] = fmin(255 * shade_coef + trgb[1] * bright_coef + trgb[1] * ambient_coef, 255) * sh_coef;
-    trgb[2] = fmin(255 * shade_coef + trgb[2] * bright_coef + trgb[2] * ambient_coef, 255) * sh_coef;
-    trgb[3] = fmin(255 * shade_coef + trgb[3] * bright_coef + trgb[3] * ambient_coef, 255) * sh_coef;
-    color = get_color_from_trgb(1, trgb[1], trgb[2], trgb[3]);
-    free(trgb);
-    return (color);
+    if (sh_coef == 1)
+        shade_coef = get_shiness(lightvec, hit_pt->normal_vec, ray, hit_pt->type);
+    color = join_shade_color(data, hit_pt, shade_coef, bright_coef);
+    color = color_scalar_mult(color, sh_coef);
+    return (join_color(color));
 }
