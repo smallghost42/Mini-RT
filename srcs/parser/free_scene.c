@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 09:46:51 by ferafano          #+#    #+#             */
-/*   Updated: 2025/01/22 14:29:32 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/22 15:00:51 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,18 +70,19 @@ void	free_scene_data(t_data *data)
 {
 	if (!data)
 		return ;
-	if (data && data->ambient_lightning)
+	if (data->ambient_lightning)
 		free(data->ambient_lightning);
-	if (data && data->camera)
+	if (data->camera)
 		free(data->camera);
-	if (data && data->light)
+	if (data->light)
 		free(data->light);
-	if (data && data->shape->sphere)
+	if (data->shape->sphere)
 		free_data_sphere(data);
-	if (data && data->shape->plane)
+	if (data->shape->plane)
 		free_data_plane(data);
-	if (data && data->shape->cylinder)
+	if (data->shape->cylinder)
 		free_data_cylinder(data);
-	if (data && data->shape)
+	if (data->shape)
 		free(data->shape);
+	free(data);
 }

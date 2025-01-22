@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/07 20:49:52 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/22 14:29:09 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/22 15:02:14 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,23 +33,16 @@ int	init_mlx(t_scene *scene)
 int	add_data(int argc, char **argv, t_scene *scene)
 {
 	t_data	*data;
-	int		is_error_in_parsing;
+	int		parse_error;
 
-	if (argc != 2)
-	{
-		ft_putstr_fd("Error: invalid number of argument!\n", 2);
-		exit(EXIT_FAILURE);
-	}
 	data = malloc(sizeof(t_data));
 	if (!data)
 		exit(EXIT_FAILURE);
-	is_error_in_parsing = parse_file(argv[1], data);
-	if (is_error_in_parsing)
+	parse_error = parse_file(argv[1], data);
+	if (parse_error)
 	{
 		if (data)
-		free_scene_data(data);
-		free(data);
-		ft_putstr_fd("Error: invalid file input!\n", 2);
+			free_scene_data(data);
 		exit(EXIT_FAILURE);
 	}
 	scene->data = data;
@@ -63,6 +56,11 @@ int	main(int argc, char **argv)
 {
 	t_scene	scene;
 
+	if (argc != 2)
+	{
+		ft_putstr_fd("Error: invalid number of argument!\n", 2);
+		exit(EXIT_FAILURE);
+	}
 	add_data(argc, argv, &scene);
 	init_mlx(&scene);
 	render_scene(&scene);

@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/23 11:18:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/20 15:04:38 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/22 15:02:45 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,13 +88,15 @@ int	parse_file(char *filename, t_data *data)
 	if (check_file_extention(filename))
 	{
 		ft_perror("error , file extention ", 22);
-		return (1);
+		free(data);
+		exit(1);
 	}
 	file = open(filename, O_RDONLY);
 	if (file == -1)
 	{
 		perror("error ");
-		return (1);
+		free(data);
+		exit(1);
 	}
 	if (check_file_content(file, data) == 1)
 	{
