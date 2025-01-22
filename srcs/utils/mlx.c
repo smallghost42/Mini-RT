@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/08 14:45:47 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/17 10:26:05 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/22 14:29:01 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,7 @@ int	on_destroy(t_scene *scene)
 {
 	free_hit_pt(scene->hit_pt);
 	free(scene->selected_obj);
+	if (scene->data)
 	free_scene_data(scene->data);
 	// free(scene->data);
 	mlx_destroy_image(scene->mlx, scene->img);

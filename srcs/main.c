@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/07 20:49:52 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/20 14:21:18 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/22 14:29:09 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ int	add_data(int argc, char **argv, t_scene *scene)
 	is_error_in_parsing = parse_file(argv[1], data);
 	if (is_error_in_parsing)
 	{
+		if (data)
 		free_scene_data(data);
 		free(data);
 		ft_putstr_fd("Error: invalid file input!\n", 2);

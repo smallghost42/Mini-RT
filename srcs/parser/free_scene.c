@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   free_scene.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ferafano <ferafano@student.42antananari    +#+  +:+       +#+        */
+/*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 09:46:51 by ferafano          #+#    #+#             */
-/*   Updated: 2025/01/16 09:47:03 by ferafano         ###   ########.fr       */
+/*   Updated: 2025/01/22 14:29:32 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,8 @@ void	free_data_cylinder(t_data *data)
 
 void	free_scene_data(t_data *data)
 {
+	if (!data)
+		return ;
 	if (data && data->ambient_lightning)
 		free(data->ambient_lightning);
 	if (data && data->camera)

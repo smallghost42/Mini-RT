@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 09:59:46 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/22 13:30:03 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/22 14:25:31 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,30 +17,23 @@ float	get_sphere_distance(t_sphere* sphere, t_ray ray, t_shape** visible_object)
 	float		distance;
 	float		min_distance;
 	float		radius;
-	t_sphere*	sphere_next;
 	t_vec3		center;
 
 	min_distance = INFINITY;
 	if (!sphere)
 		return (INFINITY);
-	distance = sphere_ray_hit_distance(ray, sphere->center, sphere->radius);
-	if (distance >= 0 && distance < min_distance)
+	distance = min_distance;
+	while (sphere)
 	{
-		min_distance = distance;
-		(*visible_object)->sphere = sphere;
-	}
-	sphere_next = sphere->next;
-	while (sphere_next)
-	{
-		center = sphere_next->center;
-		radius = sphere_next->radius;
+		center = sphere->center;
+		radius = sphere->radius;
 		distance = sphere_ray_hit_distance(ray, center, radius);
 		if (distance >= 0 && distance < min_distance)
 		{
 			min_distance = distance;
-			(*visible_object)->sphere = sphere_next;
+			(*visible_object)->sphere = sphere;
 		}
-		sphere_next = sphere_next->next;
+		sphere = sphere->next;
 	}
 	return (min_distance);
 }
@@ -49,31 +42,24 @@ float	get_plane_distance(t_plane* plane, t_ray ray, t_shape** visible_object)
 {
 	float		distance;
 	float		min_distance;
-	t_plane*	plane_next;
 	t_vec3		orientation;
 	t_vec3		center;
 
 	min_distance = INFINITY;
 	if (!plane)
 		return (INFINITY);
-	distance = plane_ray_hit_distance(ray, plane->center, plane->orientation);
-	if (distance >= 0 && distance < min_distance)
+	distance = min_distance;
+	while (plane)
 	{
-		min_distance = distance;
-		(*visible_object)->plane = plane;
-	}
-	plane_next = plane->next;
-	while (plane_next)
-	{
-		center = plane_next->center;
-		orientation = plane_next->orientation;
+		center = plane->center;
+		orientation = plane->orientation;
 		distance = plane_ray_hit_distance(ray, center, orientation);
 		if (distance >= 0 && distance < min_distance)
 		{
 			min_distance = distance;
-			(*visible_object)->plane = plane_next;
+			(*visible_object)->plane = plane;
 		}
-		plane_next = plane_next->next;
+		plane = plane->next;
 	}
 	return (min_distance);
 }
@@ -82,37 +68,29 @@ float	get_cylinder_distance(t_cylinder* cylinder, t_ray ray, t_shape** visible_o
 {
 	float		distance;
 	float		min_distance;
-	t_cylinder*	cylinder_next;
-	float		radius;
-	float		height;
-	t_vec3		orientation;
-	t_vec3		center;
 
 	min_distance = INFINITY;
 	if (!cylinder)
 		return (INFINITY);
-	distance = cylinder_ray_hit_distance(ray, cylinder);
-	if (distance >= 0 && distance < min_distance)
+	distance = min_distance;
+	while (cylinder)
 	{
-		min_distance = distance;
-		(*visible_object)->cylinder = cylinder;
-	}
-	cylinder_next = cylinder->next;
-	while (cylinder_next)
-	{
-		center = cylinder_next->center;
-		orientation = cylinder_next->orientation;
-		radius = cylinder_next->radius;
-		height = cylinder_next->height;
-		distance = cylinder_ray_hit_distance(ray, cylinder_next);
+		distance = cylinder_ray_hit_distance(ray, cylinder);
 		if (distance >= 0 && distance < min_distance)
 		{
 			min_distance = distance;
-			(*visible_object)->cylinder = cylinder_next;
+			(*visible_object)->cylinder = cylinder;
 		}
-		cylinder_next = cylinder_next->next;
+		cylinder = cylinder->next;
 	}
 	return (min_distance);
+}
+
+void	init_visible_obj(t_shape** visible_obj)
+{
+	(*visible_obj)->plane = NULL;
+	(*visible_obj)->sphere = NULL;
+	(*visible_obj)->cylinder = NULL;
 }
 
 float	get_object_distance(t_data* data, t_ray ray, t_shape** visible_object)
@@ -123,9 +101,7 @@ float	get_object_distance(t_data* data, t_ray ray, t_shape** visible_object)
 
 	distance = INFINITY;
 	shape = data->shape;
-	(*visible_object)->plane = NULL;
-	(*visible_object)->sphere = NULL;
-	(*visible_object)->cylinder = NULL;
+	init_visible_obj(visible_object);
 	obj_distance[0] = get_plane_distance(shape->plane, ray, visible_object);
 	if (obj_distance[0] > 0 && obj_distance[0] < distance)
 		distance = obj_distance[0];		

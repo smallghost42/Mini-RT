@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/01 22:48:54 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/22 13:15:34 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/22 14:31:02 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,13 @@
 
 # define INCLUDE_H
 
-// # define WIN_WIDTH 720
+# define WIN_WIDTH 720
 
-// # define WIN_HEIGHT 480
+# define WIN_HEIGHT 480
 
-# define WIN_WIDTH 1366
+// # define WIN_WIDTH 1366
 
-# define WIN_HEIGHT 768
+// # define WIN_HEIGHT 768
 
 // # define WIN_WIDTH 1920
 
