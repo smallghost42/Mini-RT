@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   range_check_elem.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ferafano <ferafano@student.42antananari    +#+  +:+       +#+        */
+/*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 07:25:29 by ferafano          #+#    #+#             */
-/*   Updated: 2025/01/16 10:47:54 by ferafano         ###   ########.fr       */
+/*   Updated: 2025/01/22 14:41:33 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ int	valid_r_cyl(char **str2, t_data *data)
 		return (free(cylinder), 1);
 	if (is_valid_float(str2[3], 2))
 		return (free(cylinder), 1);
-	cylinder->radius = ft_atof(str2[3]);
+	cylinder->radius = ft_atof(str2[3]) * 0.5;
 	if (is_valid_float(str2[4], 2))
 		return (free(cylinder), 1);
 	cylinder->height = ft_atof(str2[4]);

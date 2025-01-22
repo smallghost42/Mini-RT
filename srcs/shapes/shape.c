@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 08:44:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/22 13:25:29 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/22 14:46:46 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,9 +106,12 @@ t_color add_diffuse_light(t_light* light, t_color obj_color, float brightness)
 
     light_color = light->color;
     ratio = light->brightness_ratio;
-    color.r = obj_color.r * light_color.r * ratio * brightness / 255.0;
-    color.g = obj_color.g * light_color.g * ratio * brightness / 255.0;
-    color.b = obj_color.b * light_color.b * ratio * brightness / 255.0;
+    // color.r = obj_color.r * light_color.r * ratio * brightness / 255.0;
+    // color.g = obj_color.g * light_color.g * ratio * brightness / 255.0;
+    // color.b = obj_color.b * light_color.b * ratio * brightness / 255.0;
+    color.r = obj_color.r * ratio * brightness;
+    color.g = obj_color.g * ratio * brightness;
+    color.b = obj_color.b * ratio * brightness;
     return (color);
 }
 
@@ -120,9 +123,12 @@ t_color add_specular_light(t_light* light, t_color obj_color, float shiness)
 
     light_color = light->color;
     ratio = light->brightness_ratio;
-    color.r = obj_color.r * light_color.r * ratio * shiness / 255.0;
-    color.g = obj_color.g * light_color.g * ratio * shiness / 255.0;
-    color.b = obj_color.b * light_color.b * ratio * shiness / 255.0;
+    // color.r = obj_color.r * light_color.r * ratio * shiness / 255.0;
+    // color.g = obj_color.g * light_color.g * ratio * shiness / 255.0;
+    // color.b = obj_color.b * light_color.b * ratio * shiness / 255.0;
+    color.r = light_color.r * ratio * shiness ;
+    color.g = light_color.g * ratio * shiness ;
+    color.b = light_color.b * ratio * shiness ;
     return (color);
 }
 
