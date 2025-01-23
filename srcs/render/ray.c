@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 08:31:05 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/20 15:09:12 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ t_ray   ray_create(t_vec3 origin, t_vec3 direction)
     return (ray);
 }
 
-t_vec3  get_intersection(t_ray ray, float ray_param)
+t_vec3  get_intersection(t_ray ray, double ray_param)
 {
     t_vec3  vector;
     t_vec3  tmp;
@@ -44,7 +44,7 @@ t_vec3  get_intersection(t_ray ray, float ray_param)
     return (vector);
 }
 
-t_vec3  get_ray_direction(float coord[2], t_camera *camera)
+t_vec3  get_ray_direction(double coord[2], t_camera *camera)
 {
     t_vec3  ray_direction;
     t_vec3  camera_right;
@@ -66,7 +66,7 @@ t_vec3  get_ray_direction(float coord[2], t_camera *camera)
 t_ray	visibility_ray(t_data* data, int coord[2])
 {
 	t_ray		ray;
-	float		img_coord[2];
+	double		img_coord[2];
 	t_camera*	camera;
 
 	camera = data->camera;

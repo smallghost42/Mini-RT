@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/07 13:28:27 by ferafano          #+#    #+#             */
-/*   Updated: 2025/01/20 15:04:10 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ int	ft_atoi(const char *nptr)
 	return (-nb);
 }
 
-int	is_valid_float(char *str, int x)
+int	is_valid_double(char *str, int x)
 {
 	int	dot;
 	int	after;

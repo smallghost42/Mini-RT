@@ -6,24 +6,24 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 10:10:08 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/17 08:52:40 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 
-float   to_rad_angle(float angle)
+double   to_rad_angle(double angle)
 {
-    float rad_angle;
+    double rad_angle;
 
     rad_angle = angle * PI / 180;
     return (rad_angle);
 }
 
-t_vec3  rotate_x(t_vec3 u, float angle)
+t_vec3  rotate_x(t_vec3 u, double angle)
 {
     t_vec3  v;
-    float   theta;
+    double   theta;
     
     theta = to_rad_angle(angle);
     v.x = u.x;
@@ -32,10 +32,10 @@ t_vec3  rotate_x(t_vec3 u, float angle)
     return (v);
 }
 
-t_vec3  rotate_y(t_vec3 u, float angle)
+t_vec3  rotate_y(t_vec3 u, double angle)
 {
     t_vec3  v;
-    float   theta;
+    double   theta;
     
     theta = to_rad_angle(angle);
     v.y = u.y;
@@ -44,10 +44,10 @@ t_vec3  rotate_y(t_vec3 u, float angle)
     return (v);
 }
 
-t_vec3  rotate_z(t_vec3 u, float angle)
+t_vec3  rotate_z(t_vec3 u, double angle)
 {
     t_vec3  v;
-    float   theta;
+    double   theta;
     
     theta = to_rad_angle(angle);
     v.z = u.z;

@@ -6,17 +6,17 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 09:59:46 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/22 14:25:31 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 
-float	get_sphere_distance(t_sphere* sphere, t_ray ray, t_shape** visible_object)
+double	get_sphere_distance(t_sphere* sphere, t_ray ray, t_shape** visible_object)
 {
-	float		distance;
-	float		min_distance;
-	float		radius;
+	double		distance;
+	double		min_distance;
+	double		radius;
 	t_vec3		center;
 
 	min_distance = INFINITY;
@@ -38,10 +38,10 @@ float	get_sphere_distance(t_sphere* sphere, t_ray ray, t_shape** visible_object)
 	return (min_distance);
 }
 
-float	get_plane_distance(t_plane* plane, t_ray ray, t_shape** visible_object)
+double	get_plane_distance(t_plane* plane, t_ray ray, t_shape** visible_object)
 {
-	float		distance;
-	float		min_distance;
+	double		distance;
+	double		min_distance;
 	t_vec3		orientation;
 	t_vec3		center;
 
@@ -64,10 +64,10 @@ float	get_plane_distance(t_plane* plane, t_ray ray, t_shape** visible_object)
 	return (min_distance);
 }
 
-float	get_cylinder_distance(t_cylinder* cylinder, t_ray ray, t_shape** visible_object)
+double	get_cylinder_distance(t_cylinder* cylinder, t_ray ray, t_shape** visible_object)
 {
-	float		distance;
-	float		min_distance;
+	double		distance;
+	double		min_distance;
 
 	min_distance = INFINITY;
 	if (!cylinder)
@@ -93,11 +93,11 @@ void	init_visible_obj(t_shape** visible_obj)
 	(*visible_obj)->cylinder = NULL;
 }
 
-float	get_object_distance(t_data* data, t_ray ray, t_shape** visible_object)
+double	get_object_distance(t_data* data, t_ray ray, t_shape** visible_object)
 {
 	t_shape*	shape;
-	float		distance;
-	float		obj_distance[3];
+	double		distance;
+	double		obj_distance[3];
 
 	distance = INFINITY;
 	shape = data->shape;

@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/07 21:03:33 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/22 13:15:09 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ int	join_color(t_color color)
 	return (color.t << 24 | color.r << 16 | color.g << 8 | color.b);
 }
 
-t_color	color_scalar_mult(t_color color, float k)
+t_color	color_scalar_mult(t_color color, double k)
 {
 	t_color	c;
 

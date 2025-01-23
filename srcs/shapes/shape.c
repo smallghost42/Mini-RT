@@ -6,13 +6,13 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 08:44:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/22 14:46:46 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 
-t_vec3  ray_intersection_pt(t_ray ray, float distance)
+t_vec3  ray_intersection_pt(t_ray ray, double distance)
 {
     t_vec3  intersected_pt;
 
@@ -26,7 +26,7 @@ t_vec3  pt_to_lightvec(t_light  *light, t_ray ray, t_hit_pt *hit_pt)
     t_vec3  light_pos;
     t_shape *shape;
     t_vec3  intersected_pt;
-    float   distance;
+    double   distance;
 
     shape = hit_pt->shape;
     distance = hit_pt->distance;
@@ -35,10 +35,10 @@ t_vec3  pt_to_lightvec(t_light  *light, t_ray ray, t_hit_pt *hit_pt)
     return (vec3_get_normalize(vec3_substract(light_pos, intersected_pt)));
 }
 
-float   get_diffuse_brightness(t_vec3 lightvec, t_vec3 normal_vec)
+double   get_diffuse_brightness(t_vec3 lightvec, t_vec3 normal_vec)
 {
-    float   coef;
-    float   brightness;
+    double   coef;
+    double   brightness;
 
     coef = 0.9;
     brightness = vec3_dot_product(normal_vec, lightvec);
@@ -46,11 +46,11 @@ float   get_diffuse_brightness(t_vec3 lightvec, t_vec3 normal_vec)
     return (brightness * coef);
 }
 
-float   get_shiness(t_vec3 lightvec, t_vec3 normal_vec, t_ray ray, int type)
+double   get_shiness(t_vec3 lightvec, t_vec3 normal_vec, t_ray ray, int type)
 {
-    float   coef;
-    float   shiness;
-    float   shiness_coef;
+    double   coef;
+    double   shiness;
+    double   shiness_coef;
     t_vec3  halfway_vec;
 
     coef = 0.5;
@@ -86,7 +86,7 @@ t_color get_hit_pt_color(t_hit_pt* hit_pt)
 
 t_color add_ambient_light(t_ambient_lightning *ambient_light, t_color obj_color)
 {
-    float   ratio;
+    double   ratio;
     t_color color;
     t_color amb_color;
 
@@ -98,9 +98,9 @@ t_color add_ambient_light(t_ambient_lightning *ambient_light, t_color obj_color)
     return (color);
 }
 
-t_color add_diffuse_light(t_light* light, t_color obj_color, float brightness)
+t_color add_diffuse_light(t_light* light, t_color obj_color, double brightness)
 {
-    float   ratio;
+    double   ratio;
     t_color color;
     t_color light_color;
 
@@ -115,9 +115,9 @@ t_color add_diffuse_light(t_light* light, t_color obj_color, float brightness)
     return (color);
 }
 
-t_color add_specular_light(t_light* light, t_color obj_color, float shiness)
+t_color add_specular_light(t_light* light, t_color obj_color, double shiness)
 {
-    float   ratio;
+    double   ratio;
     t_color color;
     t_color light_color;
 
@@ -132,7 +132,7 @@ t_color add_specular_light(t_light* light, t_color obj_color, float shiness)
     return (color);
 }
 
-t_color join_shade_color(t_data *data, t_hit_pt *hit_pt, float shiness, float brightness)
+t_color join_shade_color(t_data *data, t_hit_pt *hit_pt, double shiness, double brightness)
 {
     t_light  light;
     t_color  rcolor;
@@ -149,12 +149,12 @@ t_color join_shade_color(t_data *data, t_hit_pt *hit_pt, float shiness, float br
     return (new_color);
 }
 
-int get_shade_lighting(t_data *data, t_ray ray, t_hit_pt *hit_pt, float sh_coef)
+int get_shade_lighting(t_data *data, t_ray ray, t_hit_pt *hit_pt, double sh_coef)
 {
     t_color color;
     t_vec3  lightvec;
-    float   shade_coef;
-    float   bright_coef;
+    double   shade_coef;
+    double   bright_coef;
 
     shade_coef = 0;
     lightvec = pt_to_lightvec(data->light, ray, hit_pt);

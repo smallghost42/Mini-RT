@@ -6,18 +6,18 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 08:56:33 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/20 15:09:12 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 
-float   sphere_ray_hit_distance(t_ray ray, t_vec3 center, float radius)
+double   sphere_ray_hit_distance(t_ray ray, t_vec3 center, double radius)
 {
     t_vec3  oc;
-    float   x[2];
-    float   distance;
-    float   quadratic_params[5];
+    double   x[2];
+    double   distance;
+    double   quadratic_params[5];
 
     oc = vec3_substract(ray.origin, center);
     quadratic_params[0] = vec3_dot_product(ray.direction, ray.direction);
@@ -40,7 +40,7 @@ float   sphere_ray_hit_distance(t_ray ray, t_vec3 center, float radius)
     return (distance / (2.0 * quadratic_params[0]));
 }
 
-t_vec3  sphere_normal_vec(t_ray ray, float distance, t_sphere* sphere)
+t_vec3  sphere_normal_vec(t_ray ray, double distance, t_sphere* sphere)
 {
     t_vec3  intersected_pt;
 

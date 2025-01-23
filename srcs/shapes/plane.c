@@ -6,16 +6,16 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 14:22:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/23 09:07:00 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 
-float	plane_ray_hit_distance(t_ray ray, t_vec3 plane_pt, t_vec3 plane_normal)
+double	plane_ray_hit_distance(t_ray ray, t_vec3 plane_pt, t_vec3 plane_normal)
 {
-	float	distance;
-	float	denom;
+	double	distance;
+	double	denom;
 	t_vec3	camera_to_point;
 
 	camera_to_point = vec3_substract(plane_pt, ray.origin);

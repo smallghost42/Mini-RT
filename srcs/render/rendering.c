@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/08 07:40:16 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/23 09:07:21 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ int	get_object_color(t_data* data, t_ray ray, t_hit_pt** hit_pt)
 {
 	int	color;
 	int	is_shadowed;
-	float	shadow_coef;
+	double	shadow_coef;
 
 	color = 0;
 	shadow_coef = 1.0;
@@ -26,7 +26,7 @@ int	get_object_color(t_data* data, t_ray ray, t_hit_pt** hit_pt)
 	return (color);
 }
 
-void	update_hit_pt(t_hit_pt** hit_pt, float distance, t_ray ray, t_light *light)
+void	update_hit_pt(t_hit_pt** hit_pt, double distance, t_ray ray, t_light *light)
 {
 	t_shape* shape;
 
@@ -53,7 +53,7 @@ void	update_hit_pt(t_hit_pt** hit_pt, float distance, t_ray ray, t_light *light)
 int	pixel_color(t_data *data, t_ray ray, t_hit_pt** hit_pt)
 {
 	int			color;
-	float		distance;
+	double		distance;
 	t_shape		**visible_obj;
 
 	visible_obj = &((*hit_pt)->shape);

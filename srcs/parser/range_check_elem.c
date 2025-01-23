@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 07:25:29 by ferafano          #+#    #+#             */
-/*   Updated: 2025/01/23 09:00:45 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	valid_r_sph(char **str2, t_data *data)
 		return (1);
 	if (check_valid_coordinate(str2[1], &sphere->center))
 		return (free(sphere), 1);
-	if (is_valid_float(str2[2], 2))
+	if (is_valid_double(str2[2], 2))
 		return (free(sphere), 1);
 	sphere->radius = ft_atof(str2[2]) * 0.5;
 	if (check_valid_rgb(str2[3], &sphere->color))
@@ -66,10 +66,10 @@ int	valid_r_cyl(char **str2, t_data *data)
 		return (free(cylinder), 1);
 	if (check_3dnormaliser(str2[2], &cylinder->orientation))
 		return (free(cylinder), 1);
-	if (is_valid_float(str2[3], 2))
+	if (is_valid_double(str2[3], 2))
 		return (free(cylinder), 1);
 	cylinder->radius = ft_atof(str2[3]) * 0.5;
-	if (is_valid_float(str2[4], 2))
+	if (is_valid_double(str2[4], 2))
 		return (free(cylinder), 1);
 	cylinder->height = ft_atof(str2[4]);
 	if (check_valid_rgb(str2[5], &cylinder->color))
