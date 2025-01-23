@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/08 07:40:16 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/22 14:42:25 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/23 09:07:21 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	get_object_color(t_data* data, t_ray ray, t_hit_pt** hit_pt)
 	return (color);
 }
 
-void	update_hit_pt(t_hit_pt** hit_pt, float distance, t_ray ray)
+void	update_hit_pt(t_hit_pt** hit_pt, float distance, t_ray ray, t_light *light)
 {
 	t_shape* shape;
 
@@ -36,7 +36,7 @@ void	update_hit_pt(t_hit_pt** hit_pt, float distance, t_ray ray)
 	if (shape->plane)
 	{
 		(*hit_pt)->type = 0;
-		(*hit_pt)->normal_vec = vec3_get_normalize(shape->plane->orientation);
+		(*hit_pt)->normal_vec = plane_normal_vec(shape->plane, light);
 	}
 	else if (shape->sphere)
 	{
@@ -60,7 +60,7 @@ int	pixel_color(t_data *data, t_ray ray, t_hit_pt** hit_pt)
 	distance = get_object_distance(data, ray, visible_obj);
 	if (distance == INFINITY || distance < 0)
 		return (-1);
-	update_hit_pt(hit_pt, distance, ray);
+	update_hit_pt(hit_pt, distance, ray, data->light);
 	color = get_object_color(data, ray, hit_pt);
 	return (color);
 }

@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/01 22:48:54 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/22 14:31:02 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/23 09:06:49 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,6 +76,7 @@ typedef struct s_scene
 int		render_scene(t_scene *scene);
 void	reset_img(t_scene *scene);
 float	get_object_distance(t_data* data, t_ray ray, t_shape** visible_object);
+
 //shape
 t_vec3  ray_intersection_pt(t_ray ray, float distance);
 t_vec3  pt_to_lightvec(t_light  *light, t_ray ray, t_hit_pt *hit_pt);
@@ -87,6 +88,7 @@ t_vec3  sphere_normal_vec(t_ray ray, float distance, t_sphere* sphere);
 
 //plane
 float	plane_ray_hit_distance(t_ray ray, t_vec3 plane_pt, t_vec3 plane_normal);
+t_vec3	plane_normal_vec(t_plane* plane, t_light *light);
 
 //cylinder
 t_vec3  cylinder_normal_vec(t_ray ray, t_cylinder* cylinder, float distance);
