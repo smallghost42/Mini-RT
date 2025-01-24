@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 15:42:11 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/23 23:22:05 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,8 @@ double   cylinder_ray_hit_distance(t_ray ray, t_cylinder* cylinder)
     cylinder_vec[1] = cylinder->orientation;
     cylinder_params[0] = cylinder->radius;
     cylinder_params[1] = cylinder->height;
+    if (cylinder->radius <= 0 || cylinder->height <= 0)
+        return (-1);
     distance = cylinder_quadratic(cylinder_vec, cylinder_params, ray);
     return (distance);
 }

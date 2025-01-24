@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 09:13:48 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/23 15:33:39 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int sphere_shadow(t_sphere* spheres, t_ray ray, double distance, t_shape* shape)
         center = spheres->center;
         radius = spheres->radius;
         d = sphere_ray_hit_distance(ray, center, radius);
-        if (d > EPSILON && d < distance)
+        if (d > EPSILON && d + EPSILON < distance)
             return (1);
         spheres = spheres->next;
     }
@@ -47,7 +47,7 @@ int plane_shadow(t_plane* planes, t_ray ray, double distance, t_shape* shape)
 		if (planes == NULL)
 			break;
         d = plane_ray_hit_distance(ray, planes->center, planes->orientation);
-        if (d > EPSILON && d < distance)
+        if (d > EPSILON && d + EPSILON < distance)
         {
             return (1);
         }
@@ -68,7 +68,7 @@ int cylinder_shadow(t_cylinder* cylinders, t_ray ray, double distance, t_shape* 
 		if (cylinders == NULL)
 			break;
         d = cylinder_ray_hit_distance(ray, cylinders);
-        if (d > EPSILON && d < distance)
+        if (d > EPSILON && d + EPSILON < distance)
         {
             return (1);
         }
@@ -106,7 +106,7 @@ int is_obj_shadowed(t_data* data, t_ray ray, t_hit_pt** hit_pt)
 
     light = data->light;
     lightvec = vec3_substract(light->position, (*hit_pt)->pt);
-    ray_2.origin = (*hit_pt)->pt;
+    ray_2.origin = vec3_add((*hit_pt)->pt, vec3_scalar_mult((*hit_pt)->normal_vec, EPSILON));
     ray_2.direction = vec3_substract(light->position, (*hit_pt)->pt);
     if (obj_is_shadowed(data, ray_2, vec3_get_norm(lightvec), (*hit_pt)->shape))
         return (1);

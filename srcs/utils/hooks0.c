@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 13:50:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/17 10:20:47 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/23 16:02:28 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,20 +55,23 @@ int apply_translation(t_scene *scene, int keycode)
 
 int apply_rotation(t_scene* scene, int keycode)
 {
+	int	r;
+
+	r = scene->reverse;
     if (keycode == XK_x)
 	{
-		rotate_camera(scene, rotate_x, THETA);
-		rotate_shape(scene, rotate_x, THETA);
+		rotate_camera(scene, rotate_x, r * THETA);
+		rotate_shape(scene, rotate_x, r * THETA);
 	}
 	else if (keycode == XK_y)
 	{
-		rotate_camera(scene, rotate_y, THETA);
-		rotate_shape(scene, rotate_y, THETA);
+		rotate_camera(scene, rotate_y, r * THETA);
+		rotate_shape(scene, rotate_y, r * THETA);
 	}
 	else if (keycode == XK_z)
 	{
-		rotate_camera(scene, rotate_z, THETA);
-		rotate_shape(scene, rotate_z, THETA);
+		rotate_camera(scene, rotate_z, r * THETA);
+		rotate_shape(scene, rotate_z, r * THETA);
 	}
     return (0);
 }
@@ -77,6 +80,11 @@ int	on_keydown(int keycode, t_scene *scene)
 {
 	if (keycode == XK_Escape)
 		on_destroy(scene);
+	else if (keycode == XK_r)
+	{
+		scene->reverse *= -1;
+		return (0);
+	}
 	else if (keycode == XK_c)
 	{
 		scene->selected_obj->cylinder = NULL;
@@ -86,6 +94,7 @@ int	on_keydown(int keycode, t_scene *scene)
 	}
 	apply_translation(scene, keycode);
 	apply_rotation(scene, keycode);
+	apply_resize(scene, keycode);
 	return (0);
 }
 

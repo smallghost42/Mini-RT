@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 08:56:33 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/23 23:29:50 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@ double   sphere_ray_hit_distance(t_ray ray, t_vec3 center, double radius)
     double   distance;
     double   quadratic_params[5];
 
+    if (radius <= 0)
+        return (-1);
     oc = vec3_substract(ray.origin, center);
     quadratic_params[0] = vec3_dot_product(ray.direction, ray.direction);
     quadratic_params[1] = 2.0 * vec3_dot_product(oc, ray.direction);
@@ -27,8 +29,6 @@ double   sphere_ray_hit_distance(t_ray ray, t_vec3 center, double radius)
     quadratic_params[3] -=  (4.0 * quadratic_params[0] * quadratic_params[2]);
     if (quadratic_params[3] < 0 || fabs(quadratic_params[0]) < 1e-6)
         return (-1);
-    if (quadratic_params[3] == 0)
-        return (-quadratic_params[1] / (2.0 * quadratic_params[0]));
     quadratic_params[4] = sqrt(quadratic_params[3]);
     x[0] = -quadratic_params[1] - quadratic_params[4];
     distance = -1;
