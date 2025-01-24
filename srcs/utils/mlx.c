@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/08 14:45:47 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/24 08:46:10 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,18 @@ void	run_hook_cycle(t_scene scene)
 
 void	print_direction()
 {
+	printf("--------------------------axis orientation--------------------------\n");
 	printf("-x to x: from left to right\n");
 	printf("-y to y: from top to bottom\n");
-	printf("-z to z: from the screen to the user\n");
+	printf("-z to z: from the screen to the user\n\n");
+	printf("--------------------------basic command--------------------------\n");
+	printf("to select an object, just right click on it\n");
+	printf("use the arrow key to move the object/camera up, down, left, right\n");
+	printf("use x to rotate around x axis.\n");
+	printf("use y to rotate around y axis.\n");
+	printf("use z to rotate around z axis.\n");
+	printf("use w to resize the object radius (sphere, cylinder).\n");
+	printf("use h to resize the object height (cylinder).\n");
+	printf("to revert the movement press r.\n");
+	printf("to select the camera, press c.\n");
 }
