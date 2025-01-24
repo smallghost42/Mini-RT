@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 09:13:48 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/23 15:33:39 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/24 15:16:40 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,6 @@ int	obj_is_shadowed(t_data* data, t_ray ray, double distance, t_shape *s)
 	t_shape*	shape;
 
 	shape = data->shape;
-	// shape_shadow[0] = plane_shadow(shape->plane, ray, distance, s);
 	shape_shadow[0] = 0;
 	shape_shadow[1] = sphere_shadow(shape->sphere, ray, distance, s);
 	shape_shadow[2] = cylinder_shadow(shape->cylinder, ray, distance, s);

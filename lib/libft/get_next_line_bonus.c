@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/25 08:31:15 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/23 15:24:00 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/24 15:40:59 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,7 +111,7 @@ char	*get_next_line(int fd)
 		free(remining_str[0]);
 		remining_str[0] = NULL;
 	}
-	if (remining_str[fd] != NULL && (ft_strcmp(remining_str[fd], "") == 0 || ft_strcmp(remining_str[fd], "\n") == 0))
+	if (remining_str[fd] != NULL && (ft_strcmp(remining_str[fd], "") == 0 || ft_is_blank(remining_str[fd])))
 	{
 		free(remining_str[fd]);
 		remining_str[fd] = NULL;

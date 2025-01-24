@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 13:50:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/24 10:24:45 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/24 15:15:21 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int apply_z_translation(t_scene* scene, int keycode)
     return (0);
 }
 
-int apply_translation(t_scene *scene, int keycode)
+void	apply_translation(t_scene *scene, int keycode)
 {
     if (keycode == XK_Left)
 	{
@@ -68,7 +68,6 @@ int apply_translation(t_scene *scene, int keycode)
 		translate_light(scene, translate_y, DELTA);
 	}
     apply_z_translation(scene, keycode);
-    return (0);
 }
 
 int apply_rotation(t_scene* scene, int keycode)
