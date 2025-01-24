@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 09:20:15 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/24 10:12:14 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ int translate_shape(t_scene *scene, t_vec3 (*f)(t_vec3, double), double param)
     t_vec3      new_pos;
     t_shape*    select_obj;
 
-    if (camera_selected(scene))
+    if (camera_selected(scene) || scene->select_light)
         return (1);
     select_obj = scene->selected_obj;
     if (select_obj->sphere)
@@ -80,7 +80,7 @@ int rotate_shape(t_scene *scene, t_vec3 (*f)(t_vec3, double), double param)
     t_vec3      new_orientation;
     t_shape*    select_obj;
 
-    if (camera_selected(scene))
+    if (camera_selected(scene) || scene->select_light)
         return (1);
     select_obj = scene->selected_obj;
     if (select_obj->cylinder)

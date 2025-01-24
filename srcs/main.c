@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/07 20:49:52 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/24 08:35:53 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/24 10:06:35 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,7 @@ int	add_data(int argc, char **argv, t_scene *scene)
 	scene->data = data;
 	scene->reverse = 1;
 	scene->select_camera = 1;
+	scene->select_light = 0;
 	scene->hit_pt = init_hit_pt();
 	scene->selected_obj = init_selected_obj();
 	return (0);

@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 10:37:07 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/23 23:26:53 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/24 10:18:32 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ void	select_shape(t_scene* scene, t_hit_pt **hit_pt)
 		scene->selected_obj->cylinder = NULL;
 		scene->selected_obj->plane = NULL;
 		scene->select_camera = 0;
+		scene->select_light = 0;
 	}
 	else if ((*hit_pt)->shape->plane)
 	{
@@ -27,6 +28,7 @@ void	select_shape(t_scene* scene, t_hit_pt **hit_pt)
 		scene->selected_obj->sphere = NULL;
 		scene->selected_obj->cylinder = NULL;
 		scene->select_camera = 0;
+		scene->select_light = 0;
 	}
 	else if ((*hit_pt)->shape->cylinder)
 	{
@@ -34,6 +36,7 @@ void	select_shape(t_scene* scene, t_hit_pt **hit_pt)
 		scene->selected_obj->sphere = NULL;
 		scene->selected_obj->plane = NULL;
 		scene->select_camera = 0;
+		scene->select_light = 0;
 	}
 }
 

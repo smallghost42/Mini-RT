@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/01 22:48:54 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/23 23:11:39 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/24 10:06:17 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,7 @@ typedef struct s_scene
 	int			line_length;
 	int			endian;
 	int			select_camera;
+	int			select_light;
 	int			reverse;
 	t_data		*data;
 	t_shape		*selected_obj;
