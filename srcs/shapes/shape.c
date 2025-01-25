@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 08:44:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/25 04:01:24 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ t_vec3  pt_to_lightvec(t_light  *light, t_ray ray, t_hit_pt *hit_pt)
     distance = hit_pt->distance;
     light_pos = light->position;
     intersected_pt = ray_intersection_pt(ray, distance);
-    return (vec3_get_normalize(vec3_substract(light_pos, intersected_pt)));
+    return (vec3_normalize(vec3_substract(light_pos, intersected_pt)));
 }
 
 double   get_diffuse_brightness(t_vec3 lightvec, t_vec3 normal_vec)
@@ -40,7 +40,7 @@ double   get_diffuse_brightness(t_vec3 lightvec, t_vec3 normal_vec)
     double   coef;
     double   brightness;
 
-    coef = 0.9;
+    coef = 1.0;
     brightness = vec3_dot_product(normal_vec, lightvec);
     brightness = fmax(brightness, 0.1);
     return (brightness * coef);
@@ -56,7 +56,7 @@ double   get_shiness(t_vec3 lightvec, t_vec3 normal_vec, t_ray ray, int type)
     coef = 0.5;
     shiness_coef = 128.0;
     halfway_vec = vec3_add(lightvec, vec3_scalar_mult(ray.direction, -1));
-    halfway_vec = vec3_get_normalize(halfway_vec);
+    halfway_vec = vec3_normalize(halfway_vec);
     shiness = vec3_dot_product(normal_vec, halfway_vec);
     shiness = fmax(shiness, 0.1);
     shiness = powf(shiness, shiness_coef);

@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/01 22:48:54 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/24 10:06:17 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/25 06:00:30 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,7 @@ double	plane_ray_hit_distance(t_ray ray, t_vec3 plane_pt, t_vec3 plane_normal);
 t_vec3	plane_normal_vec(t_plane* plane, t_light *light);
 
 //cylinder
-t_vec3  cylinder_normal_vec(t_ray ray, t_cylinder* cylinder, double distance);
+t_vec3  cylinder_normal_vec(t_ray ray, t_cylinder* cylinder, double distance, t_light *light);
 double   cylinder_ray_hit_distance(t_ray ray, t_cylinder* cylinder);
 
 //shadow

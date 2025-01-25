@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/08 07:40:16 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/25 05:51:23 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ void	update_hit_pt(t_hit_pt** hit_pt, double distance, t_ray ray, t_light *light
 	else if (shape->cylinder)
 	{
 		(*hit_pt)->type = 2;
-		(*hit_pt)->normal_vec = cylinder_normal_vec(ray, shape->cylinder, distance);
+		(*hit_pt)->normal_vec = cylinder_normal_vec(ray, shape->cylinder, distance, light);
 	}
 }
 

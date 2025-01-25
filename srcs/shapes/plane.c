@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 14:22:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/25 03:36:33 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ t_vec3	plane_normal_vec(t_plane* plane, t_light *light)
 	light_pos = light->position;
 	normal_vec = plane->orientation;
 	to_light_vec = vec3_substract(light_pos, plane->center);
-	to_light_vec = vec3_get_normalize(to_light_vec);
+	to_light_vec = vec3_normalize(to_light_vec);
 	if (vec3_dot_product(normal_vec, to_light_vec) < 0)
 		normal_vec = vec3_scalar_mult(normal_vec, -1);
 	return (normal_vec);
