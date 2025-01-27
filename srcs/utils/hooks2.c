@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 16:02:13 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/27 14:46:25 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/27 15:41:40 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,8 @@ int	resize_radius(t_scene *scene, int r)
 	else if (select_obj->cone)
 	{
 		select_obj->cone->angle += r;
+		if (select_obj->cone->angle >= 89)
+			select_obj->cone->angle = 89;
 		if (select_obj->cone->angle < EPSILON)
 			select_obj->cone->angle = 0;
 		reset_img(scene);
