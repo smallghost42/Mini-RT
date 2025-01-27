@@ -6,11 +6,33 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 10:37:07 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/27 14:42:29 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/27 17:21:20 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
+
+void	select_other_shape(t_scene* scene, t_hit_pt **hit_pt)
+{
+	if ((*hit_pt)->shape->cylinder)
+	{
+		scene->selected_obj->cylinder = (*hit_pt)->shape->cylinder;
+		scene->selected_obj->sphere = NULL;
+		scene->selected_obj->cone = NULL;
+		scene->selected_obj->plane = NULL;
+		scene->select_camera = 0;
+		scene->select_light = 0;
+	}
+	else if ((*hit_pt)->shape->cone)
+	{
+		scene->selected_obj->cone = (*hit_pt)->shape->cone;
+		scene->selected_obj->sphere = NULL;
+		scene->selected_obj->cylinder = NULL;
+		scene->selected_obj->plane = NULL;
+		scene->select_camera = 0;
+		scene->select_light = 0;
+	}
+}
 
 void	select_shape(t_scene* scene, t_hit_pt **hit_pt)
 {
@@ -32,24 +54,8 @@ void	select_shape(t_scene* scene, t_hit_pt **hit_pt)
 		scene->select_camera = 0;
 		scene->select_light = 0;
 	}
-	else if ((*hit_pt)->shape->cylinder)
-	{
-		scene->selected_obj->cylinder = (*hit_pt)->shape->cylinder;
-		scene->selected_obj->sphere = NULL;
-		scene->selected_obj->cone = NULL;
-		scene->selected_obj->plane = NULL;
-		scene->select_camera = 0;
-		scene->select_light = 0;
-	}
-	else if ((*hit_pt)->shape->cone)
-	{
-		scene->selected_obj->cone = (*hit_pt)->shape->cone;
-		scene->selected_obj->sphere = NULL;
-		scene->selected_obj->cylinder = NULL;
-		scene->selected_obj->plane = NULL;
-		scene->select_camera = 0;
-		scene->select_light = 0;
-	}
+	else
+		select_other_shape(scene, hit_pt);
 }
 
 void	select_object(int x, int y, t_scene *scene)

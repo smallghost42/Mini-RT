@@ -6,11 +6,28 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 16:02:13 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/27 15:41:40 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/27 17:26:47 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
+
+int	resize_cone(t_scene *scene, int r)
+{
+	t_shape*    select_obj;
+
+	select_obj = scene->selected_obj;
+	if (select_obj->cone)
+	{
+		select_obj->cone->angle += r;
+		if (select_obj->cone->angle >= 85)
+			select_obj->cone->angle = 85;
+		if (select_obj->cone->angle < EPSILON)
+			select_obj->cone->angle = 0;
+		reset_img(scene);
+	}
+	return (0);	
+}
 
 int	resize_radius(t_scene *scene, int r)
 {
@@ -33,15 +50,8 @@ int	resize_radius(t_scene *scene, int r)
 			select_obj->cylinder->radius = 0;
 		reset_img(scene);
 	}
-	else if (select_obj->cone)
-	{
-		select_obj->cone->angle += r;
-		if (select_obj->cone->angle >= 89)
-			select_obj->cone->angle = 89;
-		if (select_obj->cone->angle < EPSILON)
-			select_obj->cone->angle = 0;
-		reset_img(scene);
-	}		
+	else
+		resize_cone(scene, r);	
 	return (0);
 }
 

@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 09:20:15 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/27 14:54:18 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/27 17:24:32 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,24 @@ int	rotate_camera(t_scene *scene, t_vec3 (*f)(t_vec3, double), double param)
 	return (0);
 }
 
+int translate_cone(t_scene *scene, t_vec3 (*f)(t_vec3, double), double param)
+{
+    t_vec3      new_pos;
+    t_shape*    select_obj;
+
+    select_obj = scene->selected_obj;
+    if (select_obj->cone)
+    {
+        new_pos = f(select_obj->cone->vertex, param);
+        select_obj->cone->vertex = new_pos;
+    }
+    else if (select_obj->plane)
+    {
+        new_pos = f(select_obj->plane->center, param);
+        select_obj->plane->center = new_pos;
+    }
+}
+
 int translate_shape(t_scene *scene, t_vec3 (*f)(t_vec3, double), double param)
 {
     t_vec3      new_pos;
@@ -66,16 +84,8 @@ int translate_shape(t_scene *scene, t_vec3 (*f)(t_vec3, double), double param)
         new_pos = f(select_obj->cylinder->center, param);
         select_obj->cylinder->center = new_pos;
     }
-    else if (select_obj->cone)
-    {
-        new_pos = f(select_obj->cone->vertex, param);
-        select_obj->cone->vertex = new_pos;
-    }
-    else if (select_obj->plane)
-    {
-        new_pos = f(select_obj->plane->center, param);
-        select_obj->plane->center = new_pos;
-    }
+    else
+    translate_cone(scene, f, param);
 	reset_img(scene);
     return (0);
 }
