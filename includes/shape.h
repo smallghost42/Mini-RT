@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/23 11:17:27 by trazanad          #+#    #+#             */
-/*   Updated: 2024/12/23 13:52:40 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/27 09:45:29 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,11 +42,22 @@ typedef struct s_plane
 	struct s_plane *next;
 } t_plane;
 
+typedef struct s_cone
+{
+	t_vec3	vertex;
+	t_vec3	axis;
+	int		angle;
+	float	height;
+	t_color	color;
+	struct s_cone *next;
+} t_cone;
+
 typedef struct s_shape
 {
 	t_sphere *sphere;
 	t_cylinder *cylinder;
 	t_plane *plane;
+	t_cone	*cone;
 } t_shape;
 
 #endif

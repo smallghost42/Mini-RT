@@ -3,10 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   range_check.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
+/*   By: ferafano <ferafano@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/20 09:26:34 by ferafano          #+#    #+#             */
+/*   Updated: 2025/01/22 10:22:49 by ferafano         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   range_check.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ferafano <ferafano@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/07 13:18:47 by ferafano          #+#    #+#             */
-/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/20 13:23:35 by ferafano         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +26,7 @@
 
 int	valid_r_amb(char **str2, t_data *data)
 {
-	if (is_valid_double(str2[1], 1))
+	if (is_valid_float(str2[1], 1))
 		return (1);
 	data->ambient_lightning->lightning_ratio = ft_atof(str2[1]);
 	if (data->ambient_lightning->lightning_ratio < 0.0
@@ -39,22 +51,32 @@ int	valid_r_cam(char **str2, t_data *data)
 
 int	valid_r_lig(char **str2, t_data *data)
 {
-	if (check_valid_coordinate(str2[1], &data->light->position))
+	t_light	*light;
+
+	light = malloc(sizeof(t_light));
+	if (!light)
 		return (1);
-	if (is_valid_double(str2[2], 1))
-		return (1);
-	data->light->brightness_ratio = ft_atof(str2[2]);
-	if (data->light->brightness_ratio < 0.0
-		|| data->light->brightness_ratio > 1.0)
-		return (1);
-	if (check_valid_rgb(str2[3], &data->light->color))
-		return (1);
+	if (check_valid_coordinate(str2[1], &light->position))
+		return (free(light), 1);
+	if (is_valid_float(str2[2], 5))
+		return (free(light), 1);
+	light->brightness_ratio = ft_atof(str2[2]);
+	if (light->brightness_ratio < 0.0
+	|| light->brightness_ratio > 1.0)
+		return (free(light),1);
+	if (check_valid_rgb(str2[3], &light->color))
+		return (free(light), 1);
+	light->next = NULL;
+	if (data->light)
+		add_back_light(&(data->light), light);
+	else
+		data->light = light;
 	return (0);
 }
 
 int	normalize_vector(t_vec3 *vec)
 {
-	double	value;
+	float	value;
 
 	value = sqrt(vec->x * vec->x + vec->y * vec->y + vec->z * vec->z);
 	if (value != 0)

@@ -3,10 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
+/*   By: ferafano <ferafano@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/20 09:26:34 by ferafano          #+#    #+#             */
+/*   Updated: 2025/01/22 11:15:00 by ferafano         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parser.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ferafano <ferafano@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/23 11:18:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/23 15:17:24 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/20 13:00:38 by ferafano         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +40,6 @@ int	count_init(t_count **count)
 	}
 	(*count)->a_l = 0;
 	(*count)->cam = 0;
-	(*count)->light = 0;
 	return (0);
 }
 
@@ -41,7 +52,7 @@ int	check_first_word_and_count_a_c_l(char *str, int file, t_data *data)
 		return (1);
 	while (str)
 	{
-		if (!ft_strcmp(str, "\n"))
+		if (!ft_strcmp(str, "\n") || str[0], '#')
 		{
 			free(str);
 			str = get_next_line(file);
@@ -49,7 +60,7 @@ int	check_first_word_and_count_a_c_l(char *str, int file, t_data *data)
 		else
 		{
 			if (check_first_and_count_param(str, count, data) || count->a_l > 1
-				|| count->cam > 1 || count->light > 1)
+				|| count->cam > 1)
 			{
 				return (free(count), free(str), 1);
 			}
@@ -88,15 +99,15 @@ int	parse_file(char *filename, t_data *data)
 	if (check_file_extention(filename))
 	{
 		ft_perror("error , file extention ", 22);
-		free(data);
-		exit(1);
+		return (1);
 	}
 	file = open(filename, O_RDONLY);
 	if (file == -1)
 	{
-		perror("error ");
 		free(data);
-		exit(1);
+		data = NULL;
+		perror("error ");
+		return (1);
 	}
 	if (check_file_content(file, data) == 1)
 	{

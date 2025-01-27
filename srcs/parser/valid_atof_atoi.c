@@ -3,10 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   valid_atof_atoi.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
+/*   By: ferafano <ferafano@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/20 09:26:34 by ferafano          #+#    #+#             */
+/*   Updated: 2025/01/22 11:09:49 by ferafano         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   valid_atof_atoi.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ferafano <ferafano@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/07 13:28:27 by ferafano          #+#    #+#             */
-/*   Updated: 2025/01/27 08:29:50 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/16 10:55:09 by ferafano         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +76,7 @@ int	ft_atoi(const char *nptr)
 	return (-nb);
 }
 
-int	is_valid_double(char *str, int x)
+int	is_valid_float(char *str, int x)
 {
 	int	dot;
 	int	after;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   valid_rgb_normaliser.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
+/*   By: ferafano <ferafano@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/07 14:46:25 by ferafano          #+#    #+#             */
-/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/16 10:36:52 by ferafano         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ int	check_valid_coordinate(char *cord, t_vec3 *vec3)
 		return (free_split(cord2), 1);
 	while (cord2[i])
 	{
-		if (is_valid_double(cord2[i], 1))
+		if (is_valid_float(cord2[i], 1))
 			return (free_split(cord2), 1);
 		vec3->x = ft_atof(cord2[0]);
 		vec3->y = ft_atof(cord2[1]);
@@ -109,7 +109,7 @@ int	check_3dnormaliser(char *cord, t_vec3 *vec3)
 		return (free_split(coord), 1);
 	while (coord[i])
 	{
-		if (is_valid_double(coord[i], 1) || ft_atof(coord[i]) < -1.0
+		if (is_valid_float(coord[i], 1) || ft_atof(coord[i]) < -1.0
 			|| ft_atof(coord[i]) > 1.0)
 			return (free_split(coord), 1);
 		vec3->x = ft_atof(coord[0]);

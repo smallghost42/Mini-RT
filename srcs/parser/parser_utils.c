@@ -1,12 +1,13 @@
+
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   parser_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
+/*   By: ferafano <ferafano@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/07 13:57:36 by ferafano          #+#    #+#             */
-/*   Updated: 2025/01/20 15:04:31 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/20 13:00:20 by ferafano         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,12 +60,14 @@ int	check_first_and_count_param(char *str, t_count *count, t_data *data)
 	else if (!ft_strcmp(str2[0], "C") && i == 4 && !valid_r_cam(str2, data))
 		count->cam += 1;
 	else if (!ft_strcmp(str2[0], "L") && i == 4 && !valid_r_lig(str2, data))
-		count->light += 1;
+		;
 	else if (!ft_strcmp(str2[0], "sp") && i == 4 && !valid_r_sph(str2, data))
 		;
 	else if (!ft_strcmp(str2[0], "pl") && i == 4 && !valid_r_pl(str2, data))
 		;
 	else if (!ft_strcmp(str2[0], "cy") && i == 6 && !valid_r_cyl(str2, data))
+		;
+	else if (!ft_strcmp(str2[0], "co") && i == 6 && !valid_r_co(str2, data))
 		;
 	else
 		return (free_split(str2), 1);
