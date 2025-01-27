@@ -59,7 +59,7 @@ char	**ft_split(char const *s, char c);
 void	free_split(char **str);
 int		valid_r_amb(char **str2, t_data *data);
 double	ft_atof(const char *str);
-int		is_valid_float(char *str, int x);
+int		is_valid_double(char *str, int x);
 int		check_first_and_count_param(char *str, t_count *count, t_data *data);
 int		check_file_extention(char *filename);
 int		check_valid_rgb(char *color, t_color *col);

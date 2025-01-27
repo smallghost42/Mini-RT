@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 13:50:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/24 15:15:21 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/27 14:44:06 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,6 +102,7 @@ int	click_light(t_scene *scene)
 		scene->selected_obj->cylinder = NULL;
 		scene->selected_obj->plane = NULL;
 		scene->selected_obj->sphere = NULL;
+		scene->selected_obj->cone = NULL;
 	}
 	return (0);	
 }
@@ -120,6 +121,7 @@ int	on_keydown(int keycode, t_scene *scene)
 		scene->selected_obj->cylinder = NULL;
 		scene->selected_obj->sphere = NULL;
 		scene->selected_obj->plane = NULL;
+		scene->selected_obj->cone = NULL;
 		scene->select_camera = 1;
 	}
 	else if (keycode == XK_l)

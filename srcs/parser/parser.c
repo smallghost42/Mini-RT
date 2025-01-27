@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ferafano <ferafano@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 09:26:34 by ferafano          #+#    #+#             */
-/*   Updated: 2025/01/22 11:15:00 by ferafano         ###   ########.fr       */
+/*   Updated: 2025/01/27 12:20:44 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ int	check_first_word_and_count_a_c_l(char *str, int file, t_data *data)
 		return (1);
 	while (str)
 	{
-		if (!ft_strcmp(str, "\n") || str[0], '#')
+		if (!ft_strcmp(str, "\n") || str[0] == '#')
 		{
 			free(str);
 			str = get_next_line(file);

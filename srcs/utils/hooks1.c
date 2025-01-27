@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 09:20:15 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/24 10:12:14 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/27 14:54:18 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int camera_selected(t_scene *scene)
     if (scene->select_camera == 0)
         return (0);
     select_obj = scene->selected_obj;
-    selected = select_obj->sphere || select_obj->plane || select_obj->cylinder;
+    selected = select_obj->sphere || select_obj->plane || select_obj->cylinder || select_obj->cone;
     return (!selected);
 }
 
@@ -66,6 +66,11 @@ int translate_shape(t_scene *scene, t_vec3 (*f)(t_vec3, double), double param)
         new_pos = f(select_obj->cylinder->center, param);
         select_obj->cylinder->center = new_pos;
     }
+    else if (select_obj->cone)
+    {
+        new_pos = f(select_obj->cone->vertex, param);
+        select_obj->cone->vertex = new_pos;
+    }
     else if (select_obj->plane)
     {
         new_pos = f(select_obj->plane->center, param);
@@ -87,6 +92,11 @@ int rotate_shape(t_scene *scene, t_vec3 (*f)(t_vec3, double), double param)
     {
         new_orientation = f(select_obj->cylinder->orientation, param);
         select_obj->cylinder->orientation = new_orientation;
+    }
+    else if (select_obj->cone)
+    {
+        new_orientation = f(select_obj->cone->axis, param);
+        select_obj->cone->axis = new_orientation;
     }
     else if (select_obj->plane)
     {

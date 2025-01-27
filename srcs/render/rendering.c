@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/08 07:40:16 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/27 10:43:21 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/27 14:40:26 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,20 +34,13 @@ void	update_hit_pt(t_hit_pt** hit_pt, double distance, t_ray ray, t_light *light
 	shape = (*hit_pt)->shape;
 	(*hit_pt)->pt = ray_intersection_pt(ray, distance);
 	if (shape->plane)
-	{
-		(*hit_pt)->type = 0;
 		(*hit_pt)->normal_vec = plane_normal_vec(shape->plane, light);
-	}
 	else if (shape->sphere)
-	{
-		(*hit_pt)->type = 1;
 		(*hit_pt)->normal_vec = sphere_normal_vec(ray, distance, shape->sphere);
-	}
 	else if (shape->cylinder)
-	{
-		(*hit_pt)->type = 2;
 		(*hit_pt)->normal_vec = cylinder_normal_vec(ray, shape->cylinder, distance, light);
-	}
+	else if (shape->cone)
+		(*hit_pt)->normal_vec = cone_normal_vec(ray, shape->cone, distance, light);
 }
 
 int	pixel_color(t_data *data, t_ray ray, t_hit_pt** hit_pt)

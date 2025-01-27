@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 08:44:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/25 04:01:24 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/27 14:41:12 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,6 +81,8 @@ t_color get_hit_pt_color(t_hit_pt* hit_pt)
         color = shape->sphere->color;
     else if (shape->cylinder)
         color = shape->cylinder->color;
+    else if (shape->cone)
+        color = shape->cone->color;
     return (color);
 }
 

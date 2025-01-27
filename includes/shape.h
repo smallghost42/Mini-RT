@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/23 11:17:27 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/27 09:45:29 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/27 12:51:34 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ typedef struct s_cone
 	t_vec3	vertex;
 	t_vec3	axis;
 	int		angle;
-	float	height;
+	double	height;
 	t_color	color;
 	struct s_cone *next;
 } t_cone;

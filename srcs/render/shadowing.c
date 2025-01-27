@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 09:13:48 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/25 03:36:33 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/27 14:43:15 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,27 @@ int cylinder_shadow(t_cylinder* cylinders, t_ray ray, double distance, t_shape* 
     return (0);
 }
 
+int cone_shadow(t_cone* cones, t_ray ray, double distance, t_shape* shape)
+{
+    double d;
+    t_cone* cone_next;
+
+    while (cones)
+    {
+		if (shape->cone != NULL && shape->cone == cones)
+        	cones = cones->next;
+		if (cones == NULL)
+			break;
+        d = cone_ray_hit_distance(ray, cones);
+        if (d > EPSILON && d + EPSILON < distance)
+        {
+            return (1);
+        }
+        cones = cones->next;
+    }
+    return (0);
+}
+
 int	obj_is_shadowed(t_data* data, t_ray ray, double distance, t_shape *s)
 {
 	double		d;
@@ -85,7 +106,7 @@ int	obj_is_shadowed(t_data* data, t_ray ray, double distance, t_shape *s)
 	t_shape*	shape;
 
 	shape = data->shape;
-	shape_shadow[0] = 0;
+	shape_shadow[0] = cone_shadow(shape->cone, ray, distance, s);
 	shape_shadow[1] = sphere_shadow(shape->sphere, ray, distance, s);
 	shape_shadow[2] = cylinder_shadow(shape->cylinder, ray, distance, s);
 	shadow = shape_shadow[1];
