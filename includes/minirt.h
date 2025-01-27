@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/01 22:48:54 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/25 06:00:30 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/27 10:54:25 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -133,5 +133,6 @@ t_color	color_scalar_mult(t_color color, double k);
 
 //mlx
 int	apply_resize(t_scene *scene, int keycode);
+void    print_data(t_data *data);
 
 #endif

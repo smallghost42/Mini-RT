@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 09:59:46 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/23 23:20:20 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/27 10:51:39 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,6 +91,7 @@ void	init_visible_obj(t_shape** visible_obj)
 	(*visible_obj)->plane = NULL;
 	(*visible_obj)->sphere = NULL;
 	(*visible_obj)->cylinder = NULL;
+	(*visible_obj)->cone = NULL;
 }
 
 double	get_object_distance(t_data* data, t_ray ray, t_shape** visible_object)
@@ -110,6 +111,7 @@ double	get_object_distance(t_data* data, t_ray ray, t_shape** visible_object)
 	{
 		distance = obj_distance[1];
 		(*visible_object)->plane = NULL;
+		(*visible_object)->cone = NULL;
 	}
 	obj_distance[2] = get_cylinder_distance(shape->cylinder, ray, visible_object);
 	if (obj_distance[2] > 0 && obj_distance[2] < distance)
@@ -117,6 +119,7 @@ double	get_object_distance(t_data* data, t_ray ray, t_shape** visible_object)
 		distance = obj_distance[2];
 		(*visible_object)->plane = NULL;
 		(*visible_object)->sphere = NULL;
+		(*visible_object)->cone = NULL;
 	}
 	return (distance);
 }

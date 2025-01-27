@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   free_scene.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ferafano <ferafano@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 09:26:34 by ferafano          #+#    #+#             */
-/*   Updated: 2025/01/22 11:39:46 by ferafano         ###   ########.fr       */
+/*   Updated: 2025/01/27 10:39:17 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -132,4 +132,6 @@ void	free_scene_data(t_data *data)
 		free_data_cone(data);
 	if (data && data->shape)
 		free(data->shape);
+	if (data)
+		free(data);
 }

@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/07 20:49:52 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/25 04:48:55 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/27 10:55:01 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,7 @@ int	main(int argc, char **argv)
 	}
 	add_data(argc, argv, &scene);
 	init_mlx(&scene);
+	print_data(scene.data);
 	render_scene(&scene);
 	print_direction();
 	mlx_put_image_to_window(scene.mlx, scene.win, scene.img, 0, 0);
