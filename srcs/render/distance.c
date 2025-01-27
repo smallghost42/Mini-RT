@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 09:59:46 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/23 23:20:20 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/27 15:29:46 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ double	get_sphere_distance(t_sphere* sphere, t_ray ray, t_shape** visible_object
 		center = sphere->center;
 		radius = sphere->radius;
 		distance = sphere_ray_hit_distance(ray, center, radius);
-		if (distance >= 0 && distance + EPSILON < min_distance)
+		if (distance >= 0 && distance < min_distance - EPSILON)
 		{
 			min_distance = distance;
 			(*visible_object)->sphere = sphere;
@@ -54,7 +54,7 @@ double	get_plane_distance(t_plane* plane, t_ray ray, t_shape** visible_object)
 		center = plane->center;
 		orientation = plane->orientation;
 		distance = plane_ray_hit_distance(ray, center, orientation);
-		if (distance >= 0 && distance + EPSILON < min_distance)
+		if (distance >= 0 && distance < min_distance - EPSILON)
 		{
 			min_distance = distance;
 			(*visible_object)->plane = plane;
@@ -76,7 +76,7 @@ double	get_cylinder_distance(t_cylinder* cylinder, t_ray ray, t_shape** visible_
 	while (cylinder)
 	{
 		distance = cylinder_ray_hit_distance(ray, cylinder);
-		if (distance >= 0 && distance + EPSILON < min_distance)
+		if (distance >= 0 && distance < min_distance - EPSILON)
 		{
 			min_distance = distance;
 			(*visible_object)->cylinder = cylinder;

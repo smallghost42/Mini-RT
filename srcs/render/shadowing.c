@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 09:13:48 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/25 03:36:33 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/27 15:33:53 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int sphere_shadow(t_sphere* spheres, t_ray ray, double distance, t_shape* shape)
         center = spheres->center;
         radius = spheres->radius;
         d = sphere_ray_hit_distance(ray, center, radius);
-        if (d > EPSILON && d + EPSILON < distance)
+        if (d > EPSILON && d < distance - EPSILON)
             return (1);
         spheres = spheres->next;
     }
@@ -47,7 +47,7 @@ int plane_shadow(t_plane* planes, t_ray ray, double distance, t_shape* shape)
 		if (planes == NULL)
 			break;
         d = plane_ray_hit_distance(ray, planes->center, planes->orientation);
-        if (d > EPSILON && d + EPSILON < distance)
+        if (d > EPSILON && d < distance - EPSILON)
         {
             return (1);
         }
@@ -68,7 +68,7 @@ int cylinder_shadow(t_cylinder* cylinders, t_ray ray, double distance, t_shape* 
 		if (cylinders == NULL)
 			break;
         d = cylinder_ray_hit_distance(ray, cylinders);
-        if (d > EPSILON && d + EPSILON < distance)
+        if (d > EPSILON && d < distance - EPSILON)
         {
             return (1);
         }
@@ -80,20 +80,16 @@ int cylinder_shadow(t_cylinder* cylinders, t_ray ray, double distance, t_shape* 
 int	obj_is_shadowed(t_data* data, t_ray ray, double distance, t_shape *s)
 {
 	double		d;
-	int		shadow;
-	int		shape_shadow[3];
+	int		    shape_shadow[3];
 	t_shape*	shape;
 
 	shape = data->shape;
 	shape_shadow[0] = 0;
 	shape_shadow[1] = sphere_shadow(shape->sphere, ray, distance, s);
 	shape_shadow[2] = cylinder_shadow(shape->cylinder, ray, distance, s);
-	shadow = shape_shadow[1];
-    if (shadow < shape_shadow[2])
-        shadow = shape_shadow[2];
-	if (shadow < shape_shadow[0])
-        shadow = shape_shadow[0];
-	return (shadow);
+	if (shape_shadow[0] || shape_shadow[1] || shape_shadow[2])
+        return (1);
+    return (0);
 }
 
 int is_obj_shadowed(t_data* data, t_ray ray, t_hit_pt** hit_pt)
