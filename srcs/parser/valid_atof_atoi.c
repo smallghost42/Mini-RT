@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/07 13:28:27 by ferafano          #+#    #+#             */
-/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/27 08:29:50 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,7 @@ int	is_valid_double(char *str, int x)
 	dot = 0;
 	after = 0;
 	i = 0;
+	x = 5;
 	while (str[i] != '\0')
 	{
 		if (str[i] == '.')
