@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 08:44:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/27 14:41:12 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/28 09:33:24 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -166,4 +166,40 @@ int get_shade_lighting(t_data *data, t_ray ray, t_hit_pt *hit_pt, double sh_coef
     color = join_shade_color(data, hit_pt, shade_coef, bright_coef);
     color = color_scalar_mult(color, sh_coef);
     return (join_color(color));
+}
+
+t_color sum_color(t_color c, t_color d)
+{
+    t_color color;
+
+    color.t = 1;
+    color.r = fmin(c.r + d.r, 255);
+    color.g = fmin(c.g + d.g, 255);
+    color.b = fmin(c.b + d.b, 255);
+    return (color);
+}
+
+int get_multi_shade(t_data *data, t_ray ray, t_hit_pt *hit_pt, double sh_coef)
+{
+    t_color color[2];
+    t_vec3  lightvec;
+    t_light *light;
+    double   shade_coef;
+    double   bright_coef;
+
+    light = data->light;
+    color[0] = split_color(0);
+    shade_coef = 0;
+    while (light)
+    {
+        lightvec = pt_to_lightvec(light, ray, hit_pt);
+        bright_coef = get_diffuse_brightness(lightvec, hit_pt->normal_vec);
+        if (sh_coef == 1)
+            shade_coef = get_shiness(lightvec, hit_pt->normal_vec, ray, hit_pt->type);
+        color[1] = join_shade_color(data, hit_pt, shade_coef, bright_coef);
+        color[1] = color_scalar_mult(color[1], sh_coef);
+        color[0] = sum_color(color[0], color[1]);
+        light = light->next;
+    }
+    return (join_color(color[0]));
 }

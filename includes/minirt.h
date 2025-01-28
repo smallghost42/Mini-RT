@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/01 22:48:54 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/27 14:31:05 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/28 09:31:51 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -138,5 +138,8 @@ t_color	color_scalar_mult(t_color color, double k);
 //mlx
 int	apply_resize(t_scene *scene, int keycode);
 void    print_data(t_data *data);
+
+//multispot
+int get_multi_shade(t_data *data, t_ray ray, t_hit_pt *hit_pt, double sh_coef);
 
 #endif

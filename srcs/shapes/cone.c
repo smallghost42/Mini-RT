@@ -6,74 +6,36 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 12:48:15 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/27 17:14:46 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/28 09:12:04 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
-
-double  cone_pt_height(t_ray ray, t_vec3 vec[2], double distance)
-{
-    double  m;
-    t_vec3  oc;
-
-    oc = vec3_substract(ray.origin, vec[0]); 
-    m = vec3_dot_product(ray.direction, vec3_scalar_mult(vec[1], distance));
-    m += vec3_dot_product(oc, vec[1]);
-    return (m);
-}
-
-t_vec3  format_cone_normal(t_cone *cone, t_light *light, t_vec3 normal, t_vec3 pt)
-{
-    t_vec3  to_light;
-  
-    to_light = vec3_normalize(vec3_substract(light->position, pt));
-    if (vec3_dot_product(to_light, normal) < 0)
-        normal = vec3_scalar_mult(normal, -1);
-    return (normal);
-}
 
 t_vec3  cone_normal_vec(t_ray ray, t_cone *cone, double distance, t_light *light)
 {
     double   m;
     t_vec3  res[2];
     t_vec3  intersected_pt;
-    t_vec3  vec[2];
+    t_vec3  vec[4];
     double  params[3];
 
     vec[0] = cone->vertex;
     vec[1] = cone->axis;
+    vec[2] = vec3_substract(ray.origin, vec[0]);
     params[0] = tan(to_rad_angle(cone->angle));
     params[1] = cone->height;
     params[2] = 1 + params[0] * params[0];
     intersected_pt = ray_intersection_pt(ray, distance);
-    m = cone_pt_height(ray, vec, distance);
+    m = vec3_dot_product(ray.direction, vec3_scalar_mult(vec[1], distance));
+    m += vec3_dot_product(vec[2], vec[1]);
     res[0] = vec3_scalar_mult(vec[1], params[2] * m);
     res[0] = vec3_add(vec[0], res[0]);
     res[1] = vec3_normalize(vec3_substract(intersected_pt, res[0]));
-    res[1] = format_cone_normal(cone, light, res[1], intersected_pt);
+    vec[3] = vec3_normalize(vec3_substract(light->position, intersected_pt));
+    if (vec3_dot_product(vec[3], res[1]) < 0)
+        res[1] = vec3_scalar_mult(res[1], -1);
     return (res[1]);
-}
-
-double co_disk_distance(t_ray ray, t_cone *cone)
-{
-    double distance;
-    t_vec3  c;
-    t_vec3  pt;
-    double  k;
-    double denom;
-
-    c = vec3_add(cone->vertex, vec3_scalar_mult(cone->axis, cone->height));
-    denom = vec3_dot_product(cone->axis, ray.direction);
-    if (fabs(denom) < 1e-6)
-        return (-1);
-    distance = vec3_dot_product(cone->axis, vec3_substract(c, ray.origin));
-    distance /= denom;
-    pt = ray_intersection_pt(ray, distance);
-    k = tan(to_rad_angle(cone->angle));
-    if (vec3_norm(vec3_substract(pt, c)) > cone->height * k)
-        return (-1);
-    return (distance);
 }
 
 double   co_quadratic_solution(double params[5], t_vec3 vec[3], t_ray ray, double h)

@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 08:56:33 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/25 06:16:30 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/28 09:16:08 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,11 @@ double   sphere_ray_hit_distance(t_ray ray, t_vec3 center, double radius)
 
 t_vec3  sphere_normal_vec(t_ray ray, double distance, t_sphere* sphere)
 {
+    t_vec3  normal;
     t_vec3  intersected_pt;
 
     intersected_pt = ray_intersection_pt(ray, distance);
-    return (vec3_normalize(vec3_substract(intersected_pt, sphere->center)));
+    normal = vec3_substract(intersected_pt, sphere->center);
+    normal = vec3_normalize(normal);
+    return (normal);
 }

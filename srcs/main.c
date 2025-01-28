@@ -6,11 +6,16 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/07 20:49:52 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/27 10:55:01 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/28 09:19:35 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
+
+/*
+	Hypothesis:
+		- each light have each one normal 
+*/
 
 int	init_mlx(t_scene *scene)
 {

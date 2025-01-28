@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/08 07:40:16 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/27 14:40:26 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/28 09:32:01 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	get_object_color(t_data* data, t_ray ray, t_hit_pt** hit_pt)
 	shadow_coef = 1.0;
 	if (is_obj_shadowed(data, ray, hit_pt))
 		shadow_coef = 0.5;
-	color = get_shade_lighting(data, ray, *hit_pt, shadow_coef);
+	color = get_multi_shade(data, ray, *hit_pt, shadow_coef);
 	return (color);
 }
 
