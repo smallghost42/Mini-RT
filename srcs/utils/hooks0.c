@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 13:50:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/27 14:44:06 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/28 14:06:46 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,6 +111,12 @@ int	on_keydown(int keycode, t_scene *scene)
 {
 	if (keycode == XK_Escape)
 		on_destroy(scene);
+	else if (keycode == XK_t)
+	{
+		scene->texture = !scene->texture;
+		reset_img(scene);
+		return (0);
+	}
 	else if (keycode == XK_r)
 	{
 		scene->reverse *= -1;

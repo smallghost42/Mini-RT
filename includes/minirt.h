@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/01 22:48:54 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/28 09:31:51 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/28 14:13:21 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,7 @@ typedef struct s_scene
 	int			select_camera;
 	int			select_light;
 	int			reverse;
+	int			texture;
 	t_data		*data;
 	t_shape		*selected_obj;
 	t_hit_pt	*hit_pt;
@@ -140,6 +141,10 @@ int	apply_resize(t_scene *scene, int keycode);
 void    print_data(t_data *data);
 
 //multispot
-int get_multi_shade(t_data *data, t_ray ray, t_hit_pt *hit_pt, double sh_coef);
+int get_multi_shade(t_data *data, t_ray ray, t_hit_pt **hit_pt, double sh_coef);
+void	update_hit_pt(t_hit_pt** hit_pt, double distance, t_ray ray, t_light *light);
+
+//checkerboard
+t_color pattern_color(int width, int height, t_hit_pt *hit_pt);
 
 #endif

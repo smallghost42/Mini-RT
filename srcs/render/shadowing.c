@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 09:13:48 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/27 14:43:15 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/28 13:16:18 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,16 +119,21 @@ int	obj_is_shadowed(t_data* data, t_ray ray, double distance, t_shape *s)
 
 int is_obj_shadowed(t_data* data, t_ray ray, t_hit_pt** hit_pt)
 {
-    int is_shadowed = 0;
+    int is_shadowed;
     t_vec3 lightvec;
     t_ray ray_2;
     t_light* light;
 
     light = data->light;
-    lightvec = vec3_substract(light->position, (*hit_pt)->pt);
-    ray_2.origin = vec3_add((*hit_pt)->pt, vec3_scalar_mult((*hit_pt)->normal_vec, EPSILON));
-    ray_2.direction = vec3_substract(light->position, (*hit_pt)->pt);
-    if (obj_is_shadowed(data, ray_2, vec3_norm(lightvec), (*hit_pt)->shape))
-        return (1);
-    return (0);
+    while (light)
+    {
+        lightvec = vec3_substract(light->position, (*hit_pt)->pt);
+        update_hit_pt(hit_pt, (*hit_pt)->distance, ray, light);
+        ray_2.origin = vec3_add((*hit_pt)->pt, vec3_scalar_mult((*hit_pt)->normal_vec, EPSILON));
+        ray_2.direction = vec3_substract(light->position, (*hit_pt)->pt);
+        if (!obj_is_shadowed(data, ray_2, vec3_norm(lightvec), (*hit_pt)->shape))
+            return (0);
+        light = light->next;
+    }
+    return (1);
 }

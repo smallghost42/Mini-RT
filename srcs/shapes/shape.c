@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 08:44:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/28 09:33:24 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/28 13:05:40 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ double   get_diffuse_brightness(t_vec3 lightvec, t_vec3 normal_vec)
     double   coef;
     double   brightness;
 
-    coef = 1.0;
+    coef = 0.9;
     brightness = vec3_dot_product(normal_vec, lightvec);
     brightness = fmax(brightness, 0.1);
     return (brightness * coef);
@@ -179,7 +179,22 @@ t_color sum_color(t_color c, t_color d)
     return (color);
 }
 
-int get_multi_shade(t_data *data, t_ray ray, t_hit_pt *hit_pt, double sh_coef)
+void	update_pt_normal(t_hit_pt** hit_pt, double distance, t_ray ray, t_light *light)
+{
+	t_shape* shape;
+
+	shape = (*hit_pt)->shape;
+	if (shape->plane)
+		(*hit_pt)->normal_vec = plane_normal_vec(shape->plane, light);
+	else if (shape->sphere)
+		(*hit_pt)->normal_vec = sphere_normal_vec(ray, distance, shape->sphere);
+	else if (shape->cylinder)
+		(*hit_pt)->normal_vec = cylinder_normal_vec(ray, shape->cylinder, distance, light);
+	else if (shape->cone)
+		(*hit_pt)->normal_vec = cone_normal_vec(ray, shape->cone, distance, light);
+}
+
+int get_multi_shade(t_data *data, t_ray ray, t_hit_pt **hit_pt, double sh_coef)
 {
     t_color color[2];
     t_vec3  lightvec;
@@ -192,11 +207,12 @@ int get_multi_shade(t_data *data, t_ray ray, t_hit_pt *hit_pt, double sh_coef)
     shade_coef = 0;
     while (light)
     {
-        lightvec = pt_to_lightvec(light, ray, hit_pt);
-        bright_coef = get_diffuse_brightness(lightvec, hit_pt->normal_vec);
+        update_pt_normal(hit_pt, (*hit_pt)->distance, ray, light);
+        lightvec = pt_to_lightvec(light, ray, *hit_pt);
+        bright_coef = get_diffuse_brightness(lightvec, (*hit_pt)->normal_vec);
         if (sh_coef == 1)
-            shade_coef = get_shiness(lightvec, hit_pt->normal_vec, ray, hit_pt->type);
-        color[1] = join_shade_color(data, hit_pt, shade_coef, bright_coef);
+            shade_coef = get_shiness(lightvec, (*hit_pt)->normal_vec, ray, (*hit_pt)->type);
+        color[1] = join_shade_color(data, *hit_pt, shade_coef, bright_coef);
         color[1] = color_scalar_mult(color[1], sh_coef);
         color[0] = sum_color(color[0], color[1]);
         light = light->next;
