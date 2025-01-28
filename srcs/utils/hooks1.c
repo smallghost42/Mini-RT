@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 09:20:15 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/27 17:24:32 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/28 13:23:24 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ int translate_shape(t_scene *scene, t_vec3 (*f)(t_vec3, double), double param)
         select_obj->cylinder->center = new_pos;
     }
     else
-    translate_cone(scene, f, param);
+        translate_cone(scene, f, param);
 	reset_img(scene);
     return (0);
 }

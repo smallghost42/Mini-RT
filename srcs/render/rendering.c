@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/08 07:40:16 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/28 14:16:00 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/28 16:19:41 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,34 +43,72 @@ void	update_hit_pt(t_hit_pt** hit_pt, double distance, t_ray ray, t_light *light
 		(*hit_pt)->normal_vec = cone_normal_vec(ray, shape->cone, distance, light);
 }
 
-void	apply_texture(t_hit_pt** hit_pt)
+void	apply_texture(t_scene *scene)
 {
+	int		 mod;
 	t_shape* shape;
 
-	shape = (*hit_pt)->shape;
-	// if (shape->plane)
+	shape = scene->selected_obj;
 	if (shape->sphere)
-	{
-		shape->sphere->color = pattern_color(30, 30, *hit_pt);
-	}
-	// else if (shape->cylinder)
-	// else if (shape->cone)
+		shape->sphere->color = pattern_color(30, 30, scene->hit_pt);
+	else if (shape->plane)
+		shape->plane->color = pattern_color(2, 2, scene->hit_pt);
+	else if (shape->cylinder)
+		shape->cylinder->color = pattern_color(50, 50, scene->hit_pt);
+	else if (shape->cone)
+		shape->cone->color = pattern_color(70, 70, scene->hit_pt);
 }
 
-int	pixel_color(t_data *data, t_ray ray, t_hit_pt** hit_pt, int texture)
+t_color	get_default_color(t_shape	*shape)
+{
+	t_color	color;
+
+	color = split_color(0);
+	if (shape->plane)
+		color = shape->plane->color;
+	else if (shape->sphere)
+		color = shape->sphere->color;
+	else if (shape->cylinder)
+		color = shape->cylinder->color;
+	else if (shape->cone)
+		color = shape->cone->color;
+	return (color);
+}
+
+void	restore_color(t_shape *shape, t_color color)
+{
+	if (shape->plane)
+		shape->plane->color = color;
+	else if (shape->sphere)
+		shape->sphere->color = color;
+	else if (shape->cylinder)
+		shape->cylinder->color = color;
+	else if (shape->cone)
+		shape->cone->color = color;
+}
+
+int	pixel_color(t_scene *scene, t_ray ray, t_hit_pt** hit_pt)
 {
 	int			color;
+	t_color		default_color;
+	t_data		*data;
 	double		distance;
 	t_shape		**visible_obj;
 
 	visible_obj = &((*hit_pt)->shape);
+	data = scene->data;
 	distance = get_object_distance(data, ray, visible_obj);
 	if (distance == INFINITY || distance < 0)
 		return (-1);
 	update_hit_pt(hit_pt, distance, ray, data->light);
-	if (texture)
-		apply_texture(hit_pt);
+	default_color = split_color(0); //create_color
+	if (scene->texture)
+		default_color = get_default_color(scene->selected_obj);
+	if (scene->texture)
+		apply_texture(scene);
 	color = get_object_color(data, ray, hit_pt);
+	if (scene->texture)
+		restore_color(scene->selected_obj, default_color);
 	return (color);
 }
 
@@ -88,7 +126,7 @@ int render_scene(t_scene *scene)
 		while (coord[1] < WIN_HEIGHT)
 		{
 			ray = visibility_ray(scene->data, coord);
-			color = pixel_color(scene->data, ray, &(scene->hit_pt), scene->texture);
+			color = pixel_color(scene, ray, &(scene->hit_pt));
 			if (color > -1)
             	my_mlx_pixel_put(scene, coord[0], coord[1], color);
 			coord[1]++;

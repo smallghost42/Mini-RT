@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/13 10:37:07 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/27 17:21:20 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/28 15:00:07 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,7 @@ void	select_shape(t_scene* scene, t_hit_pt **hit_pt)
 	}
 	else
 		select_other_shape(scene, hit_pt);
+	scene->texture = 0;
 }
 
 void	select_object(int x, int y, t_scene *scene)
