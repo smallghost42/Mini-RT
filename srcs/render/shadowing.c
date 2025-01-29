@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 09:13:48 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/29 15:18:14 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/29 14:59:40 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,20 +101,17 @@ int cone_shadow(t_cone* cones, t_ray ray, double distance, t_shape* shape)
 int	obj_is_shadowed(t_data* data, t_ray ray, double distance, t_shape *s)
 {
 	double		d;
-	int		shadow;
-	int		shape_shadow[3];
+	int		    shape_shadow[4];
 	t_shape*	shape;
 
 	shape = data->shape;
 	shape_shadow[0] = cone_shadow(shape->cone, ray, distance, s);
 	shape_shadow[1] = sphere_shadow(shape->sphere, ray, distance, s);
 	shape_shadow[2] = cylinder_shadow(shape->cylinder, ray, distance, s);
-	shadow = shape_shadow[1];
-    if (shadow < shape_shadow[2])
-        shadow = shape_shadow[2];
-	if (shadow < shape_shadow[0])
-        shadow = shape_shadow[0];
-	return (shadow);
+	shape_shadow[3] = plane_shadow(shape->plane, ray, distance, s);
+    if (shape_shadow[0] || shape_shadow[1] || shape_shadow[2] || shape_shadow[3])
+        return (1);
+	return (0);
 }
 
 int is_obj_shadowed(t_data* data, t_ray ray, t_hit_pt** hit_pt)
