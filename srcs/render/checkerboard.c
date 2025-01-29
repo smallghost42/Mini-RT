@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/28 13:56:42 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/28 16:18:40 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/29 10:42:11 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,7 +110,7 @@ int	cy_uv_pattern_at(int width, int height, t_hit_pt *hit_pt, t_cylinder* cylind
 	t_vec3	pt;
 	double theta;
 
-	pt = hit_pt->pt;
+	pt = vec3_substract(hit_pt->pt, cylinder->center);
 	axis = cylinder->orientation;
 	theta = atan2(pt.x, pt.z);
 	uv[0] = theta / (2.0 * PI);
@@ -140,17 +140,16 @@ int	co_uv_pattern_at(int width, int height, t_hit_pt *hit_pt, t_cone* cone)
 	double	uv[2];
 	t_vec3	axis;
 	t_vec3	pt;
-	// double theta;
+	double theta;
 
-	pt = hit_pt->pt;
+	pt = vec3_substract(hit_pt->pt, cone->vertex);
+	theta = atan2(pt.y, pt.x);
 	axis = cone->axis;
-	uv[0] = pt.x / width;
+	uv[0] = theta / (2.0 * PI);
+	uv[0] = 1 - (uv[0] + 0.5);
 	uv[1] = pt.y / height;
 	if (1 - fabs(hit_pt->normal_vec.y) < 0.3)
-	{
-		uv[0]  = pt.x / width;
-		uv[1]  = pt.z / height;
-	}
+		uv[1] = pt.z / height;
 	return (uv_pattern_at(width, height, uv[0], uv[1]));
 }
 
