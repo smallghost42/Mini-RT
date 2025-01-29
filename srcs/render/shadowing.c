@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 09:13:48 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/27 15:33:53 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/29 15:29:07 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,7 +102,7 @@ int is_obj_shadowed(t_data* data, t_ray ray, t_hit_pt** hit_pt)
     light = data->light;
     lightvec = vec3_substract(light->position, (*hit_pt)->pt);
     ray_2.origin = vec3_add((*hit_pt)->pt, vec3_scalar_mult((*hit_pt)->normal_vec, EPSILON));
-    ray_2.direction = vec3_substract(light->position, (*hit_pt)->pt);
+    ray_2.direction = vec3_normalize(vec3_substract(light->position, (*hit_pt)->pt));
     if (obj_is_shadowed(data, ray_2, vec3_norm(lightvec), (*hit_pt)->shape))
         return (1);
     return (0);
