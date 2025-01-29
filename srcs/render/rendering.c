@@ -6,25 +6,24 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/08 07:40:16 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/29 14:32:32 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/29 16:45:04 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
  
-int	get_object_color(t_data* data, t_ray ray, t_hit_pt** hit_pt)
+int	get_object_color(t_scene* scene, t_ray ray, t_hit_pt** hit_pt)
 {
 	int		color;
-	int		is_shadowed;
 	int		sh_intensity;
 	double	shadow_coef;
 
 	color = 0;
 	shadow_coef = 1.0;
-	sh_intensity = is_obj_shadowed(data, ray, hit_pt);
+	sh_intensity = is_obj_shadowed(scene->data, ray, hit_pt);
 	if (sh_intensity)
 		shadow_coef = 0.7 / sh_intensity; //to ameliore
-	color = get_multi_shade(data, ray, hit_pt, shadow_coef);
+	color = get_multi_shade(scene, ray, hit_pt, shadow_coef);
 	return (color);
 }
 
@@ -108,7 +107,7 @@ int	pixel_color(t_scene *scene, t_ray ray, t_hit_pt** hit_pt)
 		default_color = get_default_color(scene->selected_obj);
 	if (scene->texture)
 		apply_texture(scene);
-	color = get_object_color(data, ray, hit_pt);
+	color = get_object_color(scene, ray, hit_pt);
 	if (scene->texture)
 		restore_color(scene->selected_obj, default_color);
 	return (color);

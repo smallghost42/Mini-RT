@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 08:44:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/29 14:38:49 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/29 16:11:51 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -194,7 +194,7 @@ void	update_pt_normal(t_hit_pt** hit_pt, double distance, t_ray ray, t_light *li
 		(*hit_pt)->normal_vec = cone_normal_vec(ray, shape->cone, distance, light);
 }
 
-int get_multi_shade(t_data *data, t_ray ray, t_hit_pt **hit_pt, double sh_coef)
+int get_multi_shade(t_scene *scene, t_ray ray, t_hit_pt **hit_pt, double sh_coef)
 {
     t_color color[2];
     t_vec3  lightvec;
@@ -202,7 +202,7 @@ int get_multi_shade(t_data *data, t_ray ray, t_hit_pt **hit_pt, double sh_coef)
     double   shade_coef;
     double   bright_coef;
 
-    light = data->light;
+    light = scene->data->light;
     color[0] = create_color(0, 0, 0);
     shade_coef = 0;
     while (light)
@@ -212,7 +212,7 @@ int get_multi_shade(t_data *data, t_ray ray, t_hit_pt **hit_pt, double sh_coef)
         bright_coef = get_diffuse_brightness(lightvec, (*hit_pt)->normal_vec);
         if (sh_coef == 1)
             shade_coef = get_shiness(lightvec, (*hit_pt)->normal_vec, ray, (*hit_pt)->type);
-        color[1] = join_shade_color(data, *hit_pt, shade_coef, bright_coef);
+        color[1] = join_shade_color(scene->data, *hit_pt, shade_coef, bright_coef);
         color[1] = color_scalar_mult(color[1], sh_coef);
         color[0] = sum_color(color[0], color[1]);
         light = light->next;

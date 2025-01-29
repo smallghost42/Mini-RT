@@ -6,12 +6,15 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/07 20:49:52 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/28 15:22:19 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/29 15:51:51 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 
+/*
+	add shadowing + color for handling shadowing on specular
+*/
 int	init_mlx(t_scene *scene)
 {
 	int	*_bpp;
@@ -28,6 +31,23 @@ int	init_mlx(t_scene *scene)
 	_line_length = &(scene->line_length);
 	scene->addr = mlx_get_data_addr(scene->img, _bpp, _line_length, _endian);
 	return (0);
+}
+
+int	count_light(t_light* light)
+{
+	t_light* light_next;
+	int	count;
+
+	if (!light)
+		return (0);
+	count = 1;
+	light_next = light->next;
+	while (light_next)
+	{
+		light_next = light_next->next;
+		count++;
+	}
+	return (count);
 }
 
 int	add_data(int argc, char **argv, t_scene *scene)
@@ -52,6 +72,7 @@ int	add_data(int argc, char **argv, t_scene *scene)
 	scene->texture = 0;
 	scene->hit_pt = init_hit_pt();
 	scene->selected_obj = init_selected_obj();
+	scene->light_nb = count_light(data->light);
 	return (0);
 }
 

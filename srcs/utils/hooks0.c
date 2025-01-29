@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 13:50:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/28 15:18:57 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/29 15:25:32 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,23 @@
 
 int	translate_light(t_scene *scene, t_vec3 (*f)(t_vec3, double), double param)
 {
+	int		index;
+	t_light *light;
 	t_vec3  new_pos;
 
     if (camera_selected(scene) || scene->select_light == 0)
         return (1);
-    new_pos = f(scene->data->light->position, param);
-	scene->data->light->position = new_pos;
+	index = scene->select_light;
+	light = scene->data->light;
+	while (light && index)
+	{
+		index--;
+		if (index == 0)
+			break;
+		light = light->next;
+	}
+    new_pos = f(light->position, param);
+	light->position = new_pos;
 	reset_img(scene);
 	return (0);
 }
@@ -95,8 +106,12 @@ int apply_rotation(t_scene* scene, int keycode)
 
 int	click_light(t_scene *scene)
 {
+	int	light_count;
+
+	light_count = scene->light_nb;
 	scene->select_camera = 0;
-	scene->select_light = 1;
+	scene->select_light += 1;
+	scene->select_light  = scene->select_light % (light_count + 1);
 	if (scene->selected_obj)
 	{
 		scene->selected_obj->cylinder = NULL;

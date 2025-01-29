@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/01 22:48:54 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/29 14:38:06 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/29 16:45:08 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,7 @@ typedef struct s_scene
 	int			bpp;
 	int			line_length;
 	int			endian;
+	int			light_nb;
 	int			select_camera;
 	int			select_light;
 	int			reverse;
@@ -142,10 +143,17 @@ int	apply_resize(t_scene *scene, int keycode);
 void    print_data(t_data *data);
 
 //multispot
-int get_multi_shade(t_data *data, t_ray ray, t_hit_pt **hit_pt, double sh_coef);
+int	get_multi_shade(t_scene *scene, t_ray ray, t_hit_pt **hit_pt, double sh_coef);
 void	update_hit_pt(t_hit_pt** hit_pt, double distance, t_ray ray, t_light *light);
 
 //checkerboard
 t_color pattern_color(int width, int height, t_hit_pt *hit_pt);
+
+//007
+double   get_diffuse_brightness(t_vec3 lightvec, t_vec3 normal_vec);
+double   get_shiness(t_vec3 lightvec, t_vec3 normal_vec, t_ray ray, int type);
+t_color get_hit_pt_color(t_hit_pt* hit_pt);
+t_color join_shade_color(t_data *data, t_hit_pt *hit_pt, double shiness, double brightness);
+t_color sum_color(t_color c, t_color d);
 
 #endif

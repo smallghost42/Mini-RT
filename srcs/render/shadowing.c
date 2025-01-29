@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 09:13:48 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/29 14:59:40 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/29 16:44:53 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -136,3 +136,6 @@ int is_obj_shadowed(t_data* data, t_ray ray, t_hit_pt** hit_pt)
     }
     return (sh_intensity);
 }
+
+
+
