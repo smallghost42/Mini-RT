@@ -6,11 +6,21 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/07 21:03:33 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/24 15:16:02 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/29 14:37:53 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
+
+t_color create_color(int r, int g, int b)
+{
+    t_color color;
+
+    color.r = r;
+    color.g = g;
+    color.b = b;
+    return (color);
+}
 
 t_color	split_color(int color)
 {

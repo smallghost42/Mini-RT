@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/28 13:56:42 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/29 10:42:11 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/29 14:38:11 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,16 +37,6 @@ int	sp_uv_pattern_at(int width, int height, t_vec3 pt, double radius)
 	u = 1 - (u + 0.5);
 	v = 1 - (phi / PI);
 	return (uv_pattern_at(width, height, u, v));
-}
-
-t_color create_color(int r, int g, int b)
-{
-    t_color color;
-
-    color.r = r;
-    color.g = g;
-    color.b = b;
-    return (color);
 }
 
 t_color sp_pattern_color(int width, int height, t_hit_pt *hit_pt)

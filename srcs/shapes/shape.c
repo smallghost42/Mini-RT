@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 08:44:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/28 13:05:40 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/29 14:38:49 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -203,7 +203,7 @@ int get_multi_shade(t_data *data, t_ray ray, t_hit_pt **hit_pt, double sh_coef)
     double   bright_coef;
 
     light = data->light;
-    color[0] = split_color(0);
+    color[0] = create_color(0, 0, 0);
     shade_coef = 0;
     while (light)
     {

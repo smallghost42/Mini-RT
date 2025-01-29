@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/01 22:48:54 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/28 15:20:52 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/29 14:38:06 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -135,6 +135,7 @@ t_ray	visibility_ray(t_data* data, int coord[2]);
 int		join_color(t_color color);
 t_color	split_color(int color);
 t_color	color_scalar_mult(t_color color, double k);
+t_color create_color(int r, int g, int b);
 
 //mlx
 int	apply_resize(t_scene *scene, int keycode);
