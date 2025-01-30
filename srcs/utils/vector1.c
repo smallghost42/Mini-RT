@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/09 09:31:54 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/17 08:41:09 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,16 +27,16 @@ t_vec3  vec3_multiply(t_vec3 u, t_vec3 v)
     return (vec3_create(u.x * v.x, u.y * v.y, u.z * v.z));
 }
 
-t_vec3  vec3_scalar_mult(t_vec3 u, float k)
+t_vec3  vec3_scalar_mult(t_vec3 u, double k)
 {
     return (vec3_create(u.x * k, u.y * k, u.z * k));
 }
 
 t_vec3  vec3_divide(t_vec3 u, t_vec3 v)
 {
-    float   x;
-    float   y;
-    float   z;
+    double   x;
+    double   y;
+    double   z;
 
     x = 0;
     y = 0;

@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 08:34:13 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/17 08:41:17 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/27 09:46:16 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ t_shape*	init_selected_obj()
 	shape->cylinder = NULL;
 	shape->sphere = NULL;
 	shape->plane = NULL;
+	shape->cone = NULL;
 	return (shape);
 }
 

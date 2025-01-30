@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   add_back_plane.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
+/*   By: ferafano <ferafano@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/15 11:27:34 by ferafano          #+#    #+#             */
-/*   Updated: 2024/12/23 11:21:24 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/16 09:45:49 by ferafano         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parser.h"
 
-t_plane *lstlast_plane(t_plane *lst)
+t_plane	*lstlast_plane(t_plane *lst)
 {
 	if (lst)
 	{
@@ -24,7 +24,7 @@ t_plane *lstlast_plane(t_plane *lst)
 	return (0);
 }
 
-void add_back_plane(t_plane **lst, t_plane *new)
+void	add_back_plane(t_plane **lst, t_plane *new)
 {
 	if (lst)
 	{

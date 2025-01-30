@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   add_back_cylinder.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
+/*   By: ferafano <ferafano@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/15 11:29:06 by ferafano          #+#    #+#             */
-/*   Updated: 2024/12/23 11:21:24 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/16 09:45:36 by ferafano         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parser.h"
 
-t_cylinder *lstlast_cylinder(t_cylinder *lst)
+t_cylinder	*lstlast_cylinder(t_cylinder *lst)
 {
 	if (lst)
 	{
@@ -24,7 +24,7 @@ t_cylinder *lstlast_cylinder(t_cylinder *lst)
 	return (0);
 }
 
-void add_back_cylinder(t_cylinder **lst, t_cylinder *new)
+void	add_back_cylinder(t_cylinder **lst, t_cylinder *new)
 {
 	if (lst)
 	{

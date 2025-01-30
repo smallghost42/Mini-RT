@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 08:27:05 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/07 09:14:13 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/27 11:12:53 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ typedef struct s_data
 typedef struct s_sphere
 {
 	t_vec3 center;
-	double diameter;
+	double radius;
 	int color;
 	struct s_sphere *next;
 } t_sphere;
@@ -51,7 +51,7 @@ typedef struct s_cylinder
 {
 	t_vec3 center;
 	t_vec3 orientation;
-	double diameter;
+	double radius;
 	double height;
 	int color;
 	struct s_cylinder *next;
@@ -82,7 +82,7 @@ void    print_plane(t_plane *plane)
     vec3_print(plane->center);
     printf("orientation:\n");
     vec3_print(plane->orientation);
-    printf("color = %d\n", plane->color);
+    printf("color = %d\n", plane->color.r);
 }
 
 void    print_cylinder(t_cylinder *cylinder)
@@ -92,7 +92,7 @@ void    print_cylinder(t_cylinder *cylinder)
     vec3_print(cylinder->center);
     printf("orientation:\n");
     vec3_print(cylinder->orientation);
-    printf("diameter = %f and height = %f and color = %d\n", cylinder->diameter, cylinder->height, cylinder->color);
+    printf("radius = %f and height = %f and color = %d\n", cylinder->radius, cylinder->height, cylinder->color.r);
 }
 
 void    print_sphere(t_sphere *sphere)
@@ -100,7 +100,7 @@ void    print_sphere(t_sphere *sphere)
     printf("-----------------------------\n");
     printf("center:\n");
     vec3_print(sphere->center);
-    printf("diameter = %f and color = %d\n", sphere->diameter, sphere->color);
+    printf("radius = %f and color = %d\n", sphere->radius, sphere->color.r);
 }
 
 
@@ -149,7 +149,7 @@ void    print_data(t_data *data)
     //ambient light
     t_ambient_lightning*    ambient_light = data->ambient_lightning;
     printf("\n************************************** ambient light **************************************\n");
-    printf("ambient_ratio = %f and ambient_color = %d\n", ambient_light->lightning_ratio, ambient_light->color);
+    printf("ambient_ratio = %f and ambient_color = %d\n", ambient_light->lightning_ratio, ambient_light->color.r);
     //camera
     t_camera*   camera = data->camera;
     printf("\n************************************** camera **************************************\n");
@@ -163,7 +163,7 @@ void    print_data(t_data *data)
     t_light *light = data->light;
     printf("position:\n");
     vec3_print(light->position);
-    printf("brightness_ratio = %f and color = %d\n", light->brightness_ratio, light->color);
-    //shape
+    printf("brightness_ratio = %f and color = %d\n", light->brightness_ratio, light->color.r);
+    // shape
     print_shape(data->shape);
 }
