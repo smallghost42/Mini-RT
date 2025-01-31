@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 15:42:11 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/25 06:17:53 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/01/31 09:26:39 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,7 +111,6 @@ double   cylinder_ray_hit_distance(t_ray ray, t_cylinder* cylinder)
         return (disk_distane);
     if (disk_distane < 0)
         return (cy_distane);
-    cy_distane = fmin(cy_distane, disk_distane);
     return (fmin(cy_distane, disk_distane));
 }
 
