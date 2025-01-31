@@ -12,13 +12,13 @@
 
 #include "parser.h"
 
-void	ft_perror(char *message, int err_stat)
+void ft_perror(char *message, int err_stat)
 {
 	errno = err_stat;
 	perror(message);
 }
 
-int	count_init(t_count **count)
+int count_init(t_count **count)
 {
 	*count = malloc(sizeof(t_count));
 	if (count == NULL)
@@ -32,13 +32,9 @@ int	count_init(t_count **count)
 	return (0);
 }
 
-int	check_first_word_and_count_a_c_l(char *str, int file, t_data *data)
+int check_first_word_and_count_a_c_l(char *str, int file, t_data *data,
+									 t_count *count)
 {
-	t_count	*count;
-
-	count = NULL;
-	if (count_init(&count))
-		return (1);
 	while (str)
 	{
 		if (!ft_strcmp(str, "\n"))
@@ -48,8 +44,8 @@ int	check_first_word_and_count_a_c_l(char *str, int file, t_data *data)
 		}
 		else
 		{
-			if (check_first_and_count_param(str, count, data) || count->a_l > 1
-				|| count->cam > 1 || count->light > 1)
+			if (check_first_and_count_param(str, count, data) ||
+				count->a_l > 1 || count->cam > 1 || count->light > 1)
 			{
 				return (free(count), free(str), 1);
 			}
@@ -57,13 +53,23 @@ int	check_first_word_and_count_a_c_l(char *str, int file, t_data *data)
 			str = get_next_line(file);
 		}
 	}
+	if (count->a_l < 1 || count->cam < 1 || count->light < 1)
+	{
+		free(count);
+		return (1);
+	}
 	free(count);
 	return (0);
 }
 
-int	check_file_content(int file, t_data *data)
+int check_file_content(int file, t_data *data)
 {
-	char	*str;
+	char *str;
+	t_count *count;
+
+	count = NULL;
+	if (count_init(&count))
+		return (1);
 
 	if (alloc_data_default(data))
 		return (1);
@@ -73,7 +79,7 @@ int	check_file_content(int file, t_data *data)
 		ft_perror("error , empty line ", 22);
 		return (1);
 	}
-	if (check_first_word_and_count_a_c_l(str, file, data))
+	if (check_first_word_and_count_a_c_l(str, file, data, count))
 	{
 		ft_perror("error , wrong content ", 22);
 		return (1);
@@ -81,9 +87,9 @@ int	check_file_content(int file, t_data *data)
 	return (0);
 }
 
-int	parse_file(char *filename, t_data *data)
+int parse_file(char *filename, t_data *data)
 {
-	int	file;
+	int file;
 
 	if (check_file_extention(filename))
 	{
