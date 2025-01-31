@@ -12,20 +12,20 @@
 
 #include "parser.h"
 
-int	valid_r_amb(char **str2, t_data *data)
+int valid_r_amb(char **str2, t_data *data)
 {
 	if (is_valid_double(str2[1], 1))
 		return (1);
 	data->ambient_lightning->lightning_ratio = ft_atof(str2[1]);
-	if (data->ambient_lightning->lightning_ratio < 0.0
-		|| data->ambient_lightning->lightning_ratio > 1.0)
+	if (data->ambient_lightning->lightning_ratio < 0.0 ||
+		data->ambient_lightning->lightning_ratio > 1.0)
 		return (1);
 	if (check_valid_rgb(str2[2], &data->ambient_lightning->color))
 		return (1);
 	return (0);
 }
 
-int	valid_r_cam(char **str2, t_data *data)
+int valid_r_cam(char **str2, t_data *data)
 {
 	if (check_valid_coordinate(str2[1], &data->camera->position))
 		return (1);
@@ -37,24 +37,24 @@ int	valid_r_cam(char **str2, t_data *data)
 	return (0);
 }
 
-int	valid_r_lig(char **str2, t_data *data)
+int valid_r_lig(char **str2, t_data *data)
 {
 	if (check_valid_coordinate(str2[1], &data->light->position))
 		return (1);
 	if (is_valid_double(str2[2], 1))
 		return (1);
 	data->light->brightness_ratio = ft_atof(str2[2]);
-	if (data->light->brightness_ratio < 0.0
-		|| data->light->brightness_ratio > 1.0)
+	if (data->light->brightness_ratio < 0.0 ||
+		data->light->brightness_ratio > 1.0)
 		return (1);
 	if (check_valid_rgb(str2[3], &data->light->color))
 		return (1);
 	return (0);
 }
 
-int	normalize_vector(t_vec3 *vec)
+int normalize_vector(t_vec3 *vec)
 {
-	double	value;
+	double value;
 
 	value = sqrt(vec->x * vec->x + vec->y * vec->y + vec->z * vec->z);
 	if (value != 0)

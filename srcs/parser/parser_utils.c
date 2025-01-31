@@ -12,12 +12,12 @@
 
 #include "parser.h"
 
-int	check_file_extention(char *filename)
+int check_file_extention(char *filename)
 {
-	char	*str;
+	char *str;
 
 	if (ft_strlen(filename) < 4)
-		return (0);
+		return (1);
 	str = ft_substr(filename, ft_strlen(filename) - 3, 3);
 	if (ft_strcmp(str, ".rt"))
 	{
@@ -28,9 +28,9 @@ int	check_file_extention(char *filename)
 	return (0);
 }
 
-void	free_split(char **str)
+void free_split(char **str)
 {
-	int	i;
+	int i;
 
 	i = 0;
 	while (str && str[i])
@@ -43,10 +43,10 @@ void	free_split(char **str)
 	str = NULL;
 }
 
-int	check_first_and_count_param(char *str, t_count *count, t_data *data)
+int check_first_and_count_param(char *str, t_count *count, t_data *data)
 {
-	char	**str2;
-	int		i;
+	char **str2;
+	int i;
 
 	i = 0;
 	str2 = ft_split(str, ' ');
