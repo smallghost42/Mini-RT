@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/23 11:17:27 by trazanad          #+#    #+#             */
-/*   Updated: 2024/12/23 13:52:40 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/01 09:55:45 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,9 @@
 
 #define SHAPE_H
 
-#include "../includes/vector.h"
+#include "color.h"
+
+#include "vector.h"
 
 typedef struct s_sphere
 {

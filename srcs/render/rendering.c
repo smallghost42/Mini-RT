@@ -6,12 +6,12 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/08 07:40:16 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/25 05:51:23 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/01 09:30:54 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
- 
+
 int	get_object_color(t_data* data, t_ray ray, t_hit_pt** hit_pt)
 {
 	int	color;
@@ -24,30 +24,6 @@ int	get_object_color(t_data* data, t_ray ray, t_hit_pt** hit_pt)
 		shadow_coef = 0.5;
 	color = get_shade_lighting(data, ray, *hit_pt, shadow_coef);
 	return (color);
-}
-
-void	update_hit_pt(t_hit_pt** hit_pt, double distance, t_ray ray, t_light *light)
-{
-	t_shape* shape;
-
-	(*hit_pt)->distance = distance;
-	shape = (*hit_pt)->shape;
-	(*hit_pt)->pt = ray_intersection_pt(ray, distance);
-	if (shape->plane)
-	{
-		(*hit_pt)->type = 0;
-		(*hit_pt)->normal_vec = plane_normal_vec(shape->plane, light);
-	}
-	else if (shape->sphere)
-	{
-		(*hit_pt)->type = 1;
-		(*hit_pt)->normal_vec = sphere_normal_vec(ray, distance, shape->sphere);
-	}
-	else if (shape->cylinder)
-	{
-		(*hit_pt)->type = 2;
-		(*hit_pt)->normal_vec = cylinder_normal_vec(ray, shape->cylinder, distance, light);
-	}
 }
 
 int	pixel_color(t_data *data, t_ray ray, t_hit_pt** hit_pt)

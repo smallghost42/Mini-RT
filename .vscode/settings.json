@@ -15,6 +15,7 @@
         "*.dude": "cpp",
         "iterator": "c",
         "ranges": "c",
-        "cmath": "c"
+        "cmath": "c",
+        "color.h": "c"
     }
 }

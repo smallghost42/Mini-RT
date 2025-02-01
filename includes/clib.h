@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/23 11:44:43 by trazanad          #+#    #+#             */
-/*   Updated: 2024/12/23 11:46:44 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/01 08:15:40 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 
 # include <stdlib.h>
 
-#include <stdio.h>  ///////////////to destroy
+#include <stdio.h>
 
 # include <unistd.h>
 

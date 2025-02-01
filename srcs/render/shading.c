@@ -1,88 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   shape.c                                            :+:      :+:    :+:   */
+/*   shading.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/11 08:44:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/25 04:01:24 by trazanad         ###   ########.fr       */
+/*   Created: 2025/02/01 08:38:30 by trazanad          #+#    #+#             */
+/*   Updated: 2025/02/01 08:41:41 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
-
-t_vec3  ray_intersection_pt(t_ray ray, double distance)
-{
-    t_vec3  intersected_pt;
-
-    intersected_pt = vec3_scalar_mult(ray.direction, distance);
-    intersected_pt = vec3_add(ray.origin, intersected_pt);
-    return (intersected_pt);
-}
-
-t_vec3  pt_to_lightvec(t_light  *light, t_ray ray, t_hit_pt *hit_pt)
-{
-    t_vec3  light_pos;
-    t_shape *shape;
-    t_vec3  intersected_pt;
-    double   distance;
-
-    shape = hit_pt->shape;
-    distance = hit_pt->distance;
-    light_pos = light->position;
-    intersected_pt = ray_intersection_pt(ray, distance);
-    return (vec3_normalize(vec3_substract(light_pos, intersected_pt)));
-}
-
-double   get_diffuse_brightness(t_vec3 lightvec, t_vec3 normal_vec)
-{
-    double   coef;
-    double   brightness;
-
-    coef = 1.0;
-    brightness = vec3_dot_product(normal_vec, lightvec);
-    brightness = fmax(brightness, 0.1);
-    return (brightness * coef);
-}
-
-double   get_shiness(t_vec3 lightvec, t_vec3 normal_vec, t_ray ray, int type)
-{
-    double   coef;
-    double   shiness;
-    double   shiness_coef;
-    t_vec3  halfway_vec;
-
-    coef = 0.5;
-    shiness_coef = 128.0;
-    halfway_vec = vec3_add(lightvec, vec3_scalar_mult(ray.direction, -1));
-    halfway_vec = vec3_normalize(halfway_vec);
-    shiness = vec3_dot_product(normal_vec, halfway_vec);
-    shiness = fmax(shiness, 0.1);
-    shiness = powf(shiness, shiness_coef);
-    return (shiness * coef);
-}
-
-t_color get_hit_pt_color(t_hit_pt* hit_pt)
-{
-    t_color     color;
-    t_shape *shape;
-
-    shape = hit_pt->shape;
-    color.t = 1;
-    color.r = 0;
-    color.g = 0;
-    color.b = 0;
-    if (!shape)
-        return (color);
-    if (shape->plane)
-        color = shape->plane->color;
-    else if (shape->sphere)
-        color = shape->sphere->color;
-    else if (shape->cylinder)
-        color = shape->cylinder->color;
-    return (color);
-}
 
 t_color add_ambient_light(t_ambient_lightning *ambient_light, t_color obj_color)
 {
@@ -160,7 +88,7 @@ int get_shade_lighting(t_data *data, t_ray ray, t_hit_pt *hit_pt, double sh_coef
     lightvec = pt_to_lightvec(data->light, ray, hit_pt);
     bright_coef = get_diffuse_brightness(lightvec, hit_pt->normal_vec);
     if (sh_coef == 1)
-        shade_coef = get_shiness(lightvec, hit_pt->normal_vec, ray, hit_pt->type);
+        shade_coef = get_shiness(lightvec, hit_pt->normal_vec, ray);
     color = join_shade_color(data, hit_pt, shade_coef, bright_coef);
     color = color_scalar_mult(color, sh_coef);
     return (join_color(color));

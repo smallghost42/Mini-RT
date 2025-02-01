@@ -18,6 +18,8 @@
 
 # include "shape.h"
 
+# include "color.h"
+
 typedef struct s_ambient_lightning
 {
 	double lightning_ratio;

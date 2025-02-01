@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/23 16:02:13 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/23 23:11:11 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/01 09:33:27 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,4 +63,35 @@ int	apply_resize(t_scene *scene, int keycode)
 	else if (keycode == XK_h)
 		resize_height(scene, r);
 	return (0);
+}
+
+int	on_keydown(int keycode, t_scene *scene)
+{
+	if (keycode == XK_Escape)
+		on_destroy(scene);
+	else if (keycode == XK_r)
+	{
+		scene->reverse *= -1;
+		return (0);
+	}
+	else if (keycode == XK_c)
+	{
+		scene->selected_obj->cylinder = NULL;
+		scene->selected_obj->sphere = NULL;
+		scene->selected_obj->plane = NULL;
+		scene->select_camera = 1;
+	}
+	else if (keycode == XK_l)
+		click_light(scene);
+	apply_translation(scene, keycode);
+	apply_rotation(scene, keycode);
+	apply_resize(scene, keycode);
+	return (0);
+}
+
+int mouse_hook(int button, int x, int y, void *param)
+{
+	select_object(x, y, (t_scene *)param);
+	reset_img((t_scene *)param);
+    return (0);
 }

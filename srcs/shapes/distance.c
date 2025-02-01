@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 09:59:46 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/27 15:29:46 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/01 08:32:39 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,13 +84,6 @@ double	get_cylinder_distance(t_cylinder* cylinder, t_ray ray, t_shape** visible_
 		cylinder = cylinder->next;
 	}
 	return (min_distance);
-}
-
-void	init_visible_obj(t_shape** visible_obj)
-{
-	(*visible_obj)->plane = NULL;
-	(*visible_obj)->sphere = NULL;
-	(*visible_obj)->cylinder = NULL;
 }
 
 double	get_object_distance(t_data* data, t_ray ray, t_shape** visible_object)

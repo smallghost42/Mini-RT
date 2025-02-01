@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 08:36:49 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/25 03:36:33 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/01 09:16:19 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,22 +52,4 @@ t_vec3 vec3_cross_product(t_vec3 u, t_vec3 v)
     vector.z = u.x * v.y - u.y * v.x;
 
     return vector;
-}
-
-void    vec3_print(t_vec3 vector)
-{
-    printf("(x = %f, y = %f, z = %f)\n", vector.x, vector.y, vector.z);
-}
-
-t_vec3  *vec3_allocate(double x, double y, double z)
-{
-    t_vec3  *vector;
-
-    vector = malloc(sizeof(t_vec3));
-    if (!vector)
-        return (NULL);
-    vector->x = x;
-    vector->y = y;
-    vector->z = z;
-    return (vector);
 }

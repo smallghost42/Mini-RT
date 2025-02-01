@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 09:13:48 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/29 15:07:53 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/01 08:29:48 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,9 +48,7 @@ int plane_shadow(t_plane* planes, t_ray ray, double distance, t_shape* shape)
 			break;
         d = plane_ray_hit_distance(ray, planes->center, planes->orientation);
         if (d > EPSILON && d < distance - EPSILON)
-        {
             return (1);
-        }
         planes = planes->next;
     }
     return (0);
@@ -69,9 +67,7 @@ int cylinder_shadow(t_cylinder* cylinders, t_ray ray, double distance, t_shape* 
 			break;
         d = cylinder_ray_hit_distance(ray, cylinders);
         if (d > EPSILON && d < distance - EPSILON)
-        {
             return (1);
-        }
         cylinders = cylinders->next;
     }
     return (0);
