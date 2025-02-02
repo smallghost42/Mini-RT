@@ -12,7 +12,7 @@
 
 #include "libft.h"
 
-char	*ft_get_one_line(char	*remining_str)
+char	*ft_get_one_line(char *remining_str)
 {
 	int		i;
 	char	*str;
@@ -111,7 +111,8 @@ char	*get_next_line(int fd)
 		free(remining_str[0]);
 		remining_str[0] = NULL;
 	}
-	if (remining_str[fd] != NULL && (ft_strcmp(remining_str[fd], "") == 0 || ft_is_blank(remining_str[fd])))
+	if (remining_str[fd] != NULL && (ft_strcmp(remining_str[fd], "") == 0
+			|| ft_is_blank(remining_str[fd])))
 	{
 		free(remining_str[fd]);
 		remining_str[fd] = NULL;
