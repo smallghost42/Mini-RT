@@ -14,26 +14,16 @@
 
 # define CLIB_H
 
-# include <mlx.h>
-
-# include <stdlib.h>
-
-#include <stdio.h>
-
-# include <unistd.h>
-
-# include <math.h>
-
-# include <fcntl.h>
-
-#include <ctype.h>
-
-#include <errno.h>
-
-# include <X11/keysym.h>
-
-# include <X11/keysymdef.h>
-
 # include "../lib/libft/libft.h"
+# include <X11/keysym.h>
+# include <X11/keysymdef.h>
+# include <ctype.h>
+# include <errno.h>
+# include <fcntl.h>
+# include <math.h>
+# include <mlx.h>
+# include <stdio.h>
+# include <stdlib.h>
+# include <unistd.h>
 
 #endif

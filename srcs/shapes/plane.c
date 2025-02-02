@@ -23,11 +23,11 @@ double	plane_ray_hit_distance(t_ray ray, t_vec3 plane_pt, t_vec3 plane_normal)
 	denom = vec3_dot_product(plane_normal, ray.direction);
 	if (fabs(denom) < 1e-6)
 		return (-1);
-    distance /= denom;
+	distance /= denom;
 	return (distance);
 }
 
-t_vec3	plane_normal_vec(t_plane* plane, t_light *light)
+t_vec3	plane_normal_vec(t_plane *plane, t_light *light)
 {
 	t_vec3	light_pos;
 	t_vec3	normal_vec;

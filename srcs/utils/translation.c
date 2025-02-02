@@ -12,17 +12,17 @@
 
 #include "minirt.h"
 
-t_vec3  translate_x(t_vec3  u, double k)
+t_vec3	translate_x(t_vec3 u, double k)
 {
-    return (vec3_create(u.x + k, u.y, u.z));    
+	return (vec3_create(u.x + k, u.y, u.z));
 }
 
-t_vec3  translate_y(t_vec3  u, double k)
+t_vec3	translate_y(t_vec3 u, double k)
 {
-    return (vec3_create(u.x, u.y + k, u.z));    
+	return (vec3_create(u.x, u.y + k, u.z));
 }
 
-t_vec3  translate_z(t_vec3  u, double k)
+t_vec3	translate_z(t_vec3 u, double k)
 {
-    return (vec3_create(u.x, u.y, u.z + k));    
+	return (vec3_create(u.x, u.y, u.z + k));
 }

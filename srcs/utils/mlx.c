@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/08 14:45:47 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/24 08:46:10 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/02 08:37:37 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void	reset_img(t_scene *scene)
 	int	*bpp;
 	int	*line_length;
 	int	*endian;
-	
+
 	mlx_destroy_image(scene->mlx, scene->img);
 	scene->img = mlx_new_image(scene->mlx, WIN_WIDTH, WIN_HEIGHT);
 	bpp = &(scene->bpp);
@@ -53,8 +53,7 @@ int	on_destroy(t_scene *scene)
 	free_hit_pt(scene->hit_pt);
 	free(scene->selected_obj);
 	if (scene->data)
-	free_scene_data(scene->data);
-	// free(scene->data);
+		free_scene_data(scene->data);
 	mlx_destroy_image(scene->mlx, scene->img);
 	mlx_destroy_window(scene->mlx, scene->win);
 	mlx_destroy_display(scene->mlx);
@@ -70,16 +69,18 @@ void	run_hook_cycle(t_scene scene)
 	mlx_loop(scene.mlx);
 }
 
-void	print_direction()
+void	print_direction(void)
 {
-	printf("--------------------------axis orientation--------------------------\n");
+	printf("--------------------------");
+	printf("axis orientation--------------------------\n");
 	printf("-x to x: from left to right\n");
 	printf("-y to y: from top to bottom\n");
 	printf("-z to z: from the screen to the user\n\n");
-	printf("--------------------------basic command--------------------------\n");
+	printf("--------------------------");
+	printf("basic command-----------------------------\n");
 	printf("to select an object, just right click on it\n");
-	printf("use the arrow key to move the object/camera up, down, left, right\n");
-	printf("use x to rotate around x axis.\n");
+	printf("use the arrow key to move the object/camera up, down, left");
+	printf(", right\nuse x to rotate around x axis.\n");
 	printf("use y to rotate around y axis.\n");
 	printf("use z to rotate around z axis.\n");
 	printf("use w to resize the object radius (sphere, cylinder).\n");

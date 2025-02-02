@@ -12,16 +12,16 @@
 
 #include "minirt.h"
 
-void	init_visible_obj(t_shape** visible_obj)
+void	init_visible_obj(t_shape **visible_obj)
 {
 	(*visible_obj)->plane = NULL;
 	(*visible_obj)->sphere = NULL;
 	(*visible_obj)->cylinder = NULL;
 }
 
-t_shape*	init_selected_obj()
+t_shape	*init_selected_obj(void)
 {
-	t_shape*	shape;
+	t_shape	*shape;
 
 	shape = malloc(sizeof(t_shape));
 	if (!shape)
@@ -32,9 +32,9 @@ t_shape*	init_selected_obj()
 	return (shape);
 }
 
-t_hit_pt*	init_hit_pt()
+t_hit_pt	*init_hit_pt(void)
 {
-	t_hit_pt*	hit_pt;
+	t_hit_pt	*hit_pt;
 
 	hit_pt = malloc(sizeof(t_hit_pt));
 	if (!hit_pt)
@@ -46,9 +46,10 @@ t_hit_pt*	init_hit_pt()
 	return (hit_pt);
 }
 
-void	update_hit_pt(t_hit_pt** hit_pt, double distance, t_ray ray, t_light *light)
+void	update_hit_pt(t_hit_pt **hit_pt, double distance, t_ray ray,
+		t_light *light)
 {
-	t_shape* shape;
+	t_shape	*shape;
 
 	(*hit_pt)->distance = distance;
 	shape = (*hit_pt)->shape;
@@ -58,10 +59,11 @@ void	update_hit_pt(t_hit_pt** hit_pt, double distance, t_ray ray, t_light *light
 	else if (shape->sphere)
 		(*hit_pt)->normal_vec = sphere_normal_vec(ray, distance, shape->sphere);
 	else if (shape->cylinder)
-		(*hit_pt)->normal_vec = cylinder_normal_vec(ray, shape->cylinder, distance, light);
+		(*hit_pt)->normal_vec = cylinder_normal_vec(ray, shape->cylinder,
+				distance, light);
 }
 
-void	free_hit_pt(t_hit_pt* hit_pt)
+void	free_hit_pt(t_hit_pt *hit_pt)
 {
 	if (!hit_pt)
 		return ;

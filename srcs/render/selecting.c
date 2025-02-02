@@ -12,7 +12,7 @@
 
 #include "minirt.h"
 
-void	select_shape(t_scene* scene, t_hit_pt **hit_pt)
+void	select_shape(t_scene *scene, t_hit_pt **hit_pt)
 {
 	if ((*hit_pt)->shape->sphere)
 	{
@@ -42,8 +42,8 @@ void	select_shape(t_scene* scene, t_hit_pt **hit_pt)
 
 void	select_object(int x, int y, t_scene *scene)
 {
-	int		coord[2];
-	t_ray	ray;
+	int			coord[2];
+	t_ray		ray;
 	t_hit_pt	**hit_pt;
 
 	coord[0] = x;

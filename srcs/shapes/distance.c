@@ -12,12 +12,13 @@
 
 #include "minirt.h"
 
-double	get_sphere_distance(t_sphere* sphere, t_ray ray, t_shape** visible_object)
+double	get_sphere_distance(t_sphere *sphere, t_ray ray,
+		t_shape **visible_object)
 {
-	double		distance;
-	double		min_distance;
-	double		radius;
-	t_vec3		center;
+	double	distance;
+	double	min_distance;
+	double	radius;
+	t_vec3	center;
 
 	min_distance = INFINITY;
 	if (!sphere)
@@ -38,12 +39,12 @@ double	get_sphere_distance(t_sphere* sphere, t_ray ray, t_shape** visible_object
 	return (min_distance);
 }
 
-double	get_plane_distance(t_plane* plane, t_ray ray, t_shape** visible_object)
+double	get_plane_distance(t_plane *plane, t_ray ray, t_shape **visible_object)
 {
-	double		distance;
-	double		min_distance;
-	t_vec3		orientation;
-	t_vec3		center;
+	double	distance;
+	double	min_distance;
+	t_vec3	orientation;
+	t_vec3	center;
 
 	min_distance = INFINITY;
 	if (!plane)
@@ -64,10 +65,11 @@ double	get_plane_distance(t_plane* plane, t_ray ray, t_shape** visible_object)
 	return (min_distance);
 }
 
-double	get_cylinder_distance(t_cylinder* cylinder, t_ray ray, t_shape** visible_object)
+double	get_cylinder_distance(t_cylinder *cylinder, t_ray ray,
+		t_shape **visible_object)
 {
-	double		distance;
-	double		min_distance;
+	double	distance;
+	double	min_distance;
 
 	min_distance = INFINITY;
 	if (!cylinder)
@@ -86,25 +88,26 @@ double	get_cylinder_distance(t_cylinder* cylinder, t_ray ray, t_shape** visible_
 	return (min_distance);
 }
 
-double	get_object_distance(t_data* data, t_ray ray, t_shape** visible_object)
+double	get_object_distance(t_data *data, t_ray ray, t_shape **visible_object)
 {
-	t_shape*	shape;
-	double		distance;
-	double		obj_distance[3];
+	t_shape	*shape;
+	double	distance;
+	double	obj_distance[3];
 
 	distance = INFINITY;
 	shape = data->shape;
 	init_visible_obj(visible_object);
 	obj_distance[0] = get_plane_distance(shape->plane, ray, visible_object);
 	if (obj_distance[0] > 0 && obj_distance[0] < distance)
-		distance = obj_distance[0];		
+		distance = obj_distance[0];
 	obj_distance[1] = get_sphere_distance(shape->sphere, ray, visible_object);
 	if (obj_distance[1] > 0 && obj_distance[1] < distance)
 	{
 		distance = obj_distance[1];
 		(*visible_object)->plane = NULL;
 	}
-	obj_distance[2] = get_cylinder_distance(shape->cylinder, ray, visible_object);
+	obj_distance[2] = get_cylinder_distance(shape->cylinder, ray,
+			visible_object);
 	if (obj_distance[2] > 0 && obj_distance[2] < distance)
 	{
 		distance = obj_distance[2];

@@ -12,43 +12,42 @@
 
 #ifndef SHAPE_H
 
-#define SHAPE_H
+# define SHAPE_H
 
-#include "color.h"
-
-#include "vector.h"
+# include "color.h"
+# include "vector.h"
 
 typedef struct s_sphere
 {
-	t_vec3 center;
-	double radius;
-	t_color color;
-	struct s_sphere *next;
-} t_sphere;
+	t_vec3				center;
+	double				radius;
+	t_color				color;
+	struct s_sphere		*next;
+}						t_sphere;
 
 typedef struct s_cylinder
 {
-	t_vec3 center;
-	t_vec3 orientation;
-	double radius;
-	double height;
-	t_color color;
-	struct s_cylinder *next;
-} t_cylinder;
+	t_vec3				center;
+	t_vec3				orientation;
+	double				radius;
+	double				height;
+	t_color				color;
+	struct s_cylinder	*next;
+}						t_cylinder;
 
 typedef struct s_plane
 {
-	t_vec3 center;
-	t_vec3 orientation;
-	t_color color;
-	struct s_plane *next;
-} t_plane;
+	t_vec3				center;
+	t_vec3				orientation;
+	t_color				color;
+	struct s_plane		*next;
+}						t_plane;
 
 typedef struct s_shape
 {
-	t_sphere *sphere;
-	t_cylinder *cylinder;
-	t_plane *plane;
-} t_shape;
+	t_sphere			*sphere;
+	t_cylinder			*cylinder;
+	t_plane				*plane;
+}						t_shape;
 
 #endif

@@ -12,17 +12,17 @@
 
 #include "minirt.h"
 
-t_vec3  vec3_add(t_vec3 u, t_vec3 v)
+t_vec3	vec3_add(t_vec3 u, t_vec3 v)
 {
-    return (vec3_create(u.x + v.x, u.y + v.y, u.z + v.z));
+	return (vec3_create(u.x + v.x, u.y + v.y, u.z + v.z));
 }
 
-t_vec3  vec3_substract(t_vec3 u, t_vec3 v)
+t_vec3	vec3_substract(t_vec3 u, t_vec3 v)
 {
-    return (vec3_create(u.x - v.x, u.y - v.y, u.z - v.z));
+	return (vec3_create(u.x - v.x, u.y - v.y, u.z - v.z));
 }
 
-t_vec3  vec3_scalar_mult(t_vec3 u, double k)
+t_vec3	vec3_scalar_mult(t_vec3 u, double k)
 {
-    return (vec3_create(u.x * k, u.y * k, u.z * k));
+	return (vec3_create(u.x * k, u.y * k, u.z * k));
 }

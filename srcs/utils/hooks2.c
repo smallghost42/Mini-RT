@@ -14,7 +14,7 @@
 
 int	resize_radius(t_scene *scene, int r)
 {
-	t_shape*    select_obj;
+	t_shape	*select_obj;
 
 	select_obj = scene->selected_obj;
 	if (!select_obj)
@@ -32,17 +32,17 @@ int	resize_radius(t_scene *scene, int r)
 		if (select_obj->cylinder->radius < EPSILON)
 			select_obj->cylinder->radius = 0;
 		reset_img(scene);
-	}			
+	}
 	return (0);
 }
 
 int	resize_height(t_scene *scene, int r)
 {
-	t_shape*    select_obj;
+	t_shape	*select_obj;
 
 	select_obj = scene->selected_obj;
 	if (select_obj->cylinder)
-    {
+	{
 		select_obj->cylinder->height += r * 0.5;
 		if (select_obj->cylinder->height < EPSILON)
 			select_obj->cylinder->height = 0;
@@ -55,8 +55,8 @@ int	apply_resize(t_scene *scene, int keycode)
 {
 	int	r;
 
-    if (camera_selected(scene))
-        return (1);
+	if (camera_selected(scene))
+		return (1);
 	r = scene->reverse;
 	if (keycode == XK_w)
 		resize_radius(scene, r);
@@ -89,9 +89,9 @@ int	on_keydown(int keycode, t_scene *scene)
 	return (0);
 }
 
-int mouse_hook(int button, int x, int y, void *param)
+int	mouse_hook(int button, int x, int y, void *param)
 {
 	select_object(x, y, (t_scene *)param);
 	reset_img((t_scene *)param);
-    return (0);
+	return (0);
 }

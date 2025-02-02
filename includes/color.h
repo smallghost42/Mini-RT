@@ -12,16 +12,16 @@
 
 #ifndef COLOR_H
 
-#define COLOR_H
+# define COLOR_H
 
-#include "clib.h"
+# include "clib.h"
 
 typedef struct s_color
 {
-    int t;
-    int r;
-    int g;
-    int b;
-}   t_color;
+	int	t;
+	int	r;
+	int	g;
+	int	b;
+}		t_color;
 
 #endif
