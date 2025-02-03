@@ -53,14 +53,14 @@ typedef struct s_count
 	int					light;
 }						t_count;
 
-typedef  struct s_atof
+typedef struct s_atof
 {
-	double result;
-	double decimal_place;
-	int is_decimal;
-	int i;
-	int neg;
-} t_atof;
+	double				result;
+	double				decimal_place;
+	int					is_decimal;
+	int					i;
+	int					neg;
+}						t_atof;
 
 int						parse_file(char *filename, t_data *data);
 char					**ft_split(char const *s, char c);
