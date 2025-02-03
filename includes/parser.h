@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parser.h                                             :+:      :+:    :+:   */
+/*   parser.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/23 11:16:36 by trazanad          #+#    #+#             */
-/*   Updated: 2024/12/23 11:19:12 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/03 04:32:00 by ferafano         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,15 @@ typedef struct s_count
 	int					cam;
 	int					light;
 }						t_count;
+
+typedef  struct s_atof
+{
+	double result;
+	double decimal_place;
+	int is_decimal;
+	int i;
+	int neg;
+} t_atof;
 
 int						parse_file(char *filename, t_data *data);
 char					**ft_split(char const *s, char c);

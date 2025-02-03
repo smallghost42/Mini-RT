@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/07 13:28:27 by ferafano          #+#    #+#             */
-/*   Updated: 2025/01/27 08:29:50 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/03 04:35:11 by ferafano         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,18 +91,20 @@ int	is_valid_double(char *str, int x)
 	return (0);
 }
 
+void var_init(t_atof *var)
+{
+	var->i = 0;
+	var->neg = 0;
+	var->result = 0;
+	var->decimal_place = 0.1;
+	var->is_decimal = 0;
+}
+
 double ft_atof(const char *str)
 {
-	double result;
-	double decimal_place;
-	int is_decimal;
-	int i;
-	int neg;
-	i = 0;
-	neg = 0;
-	result = 0;
-	decimal_place = 0.1;
-	is_decimal = 0;
+	t_atof *var;
+
+	var_init(var);
 	while (str[i] != '\0')
 	{
 		if (str[i] == '-' || str[i] == '+')
