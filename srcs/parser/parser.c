@@ -12,13 +12,13 @@
 
 #include "parser.h"
 
-void	ft_perror(char *message, int err_stat)
+void ft_perror(char *message, int err_stat)
 {
 	errno = err_stat;
 	perror(message);
 }
 
-int	count_init(t_count **count)
+int count_init(t_count **count)
 {
 	*count = malloc(sizeof(t_count));
 	if (count == NULL)
@@ -32,8 +32,8 @@ int	count_init(t_count **count)
 	return (0);
 }
 
-int	check_first_word_and_count_a_c_l(char *str, int file, t_data *data,
-		t_count *count)
+int check_first_word_and_count_a_c_l(char *str, int file, t_data *data,
+									 t_count *count)
 {
 	while (str)
 	{
@@ -44,8 +44,8 @@ int	check_first_word_and_count_a_c_l(char *str, int file, t_data *data,
 		}
 		else
 		{
-			if (check_first_and_count_param(str, count, data) || count->a_l > 1
-				|| count->cam > 1 || count->light > 1)
+			if (check_first_and_count_param(str, count, data) ||
+				count->a_l > 1 || count->cam > 1 || count->light > 1)
 			{
 				return (free(count), free(str), 1);
 			}
@@ -62,10 +62,10 @@ int	check_first_word_and_count_a_c_l(char *str, int file, t_data *data,
 	return (0);
 }
 
-int	check_file_content(int file, t_data *data)
+int check_file_content(int file, t_data *data)
 {
-	char	*str;
-	t_count	*count;
+	char *str;
+	t_count *count;
 
 	count = NULL;
 	if (count_init(&count))
@@ -75,31 +75,31 @@ int	check_file_content(int file, t_data *data)
 	str = get_next_line(file);
 	if (str == NULL)
 	{
-		ft_perror("error , empty line ", 22);
+		ft_perror("Error , empty line ", 22);
 		return (1);
 	}
 	if (check_first_word_and_count_a_c_l(str, file, data, count))
 	{
-		ft_perror("error , wrong content ", 22);
+		ft_perror("Error , wrong content ", 22);
 		return (1);
 	}
 	return (0);
 }
 
-int	parse_file(char *filename, t_data *data)
+int parse_file(char *filename, t_data *data)
 {
-	int	file;
+	int file;
 
 	if (check_file_extention(filename))
 	{
-		ft_perror("error , file extention ", 22);
+		ft_perror("Error , file extention ", 22);
 		free(data);
 		exit(1);
 	}
 	file = open(filename, O_RDONLY);
 	if (file == -1)
 	{
-		perror("error ");
+		perror("Error ");
 		free(data);
 		exit(1);
 	}
