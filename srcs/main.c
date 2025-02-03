@@ -49,7 +49,6 @@ int add_data(int argc, char **argv, t_scene *scene)
 	scene->reverse = 1;
 	scene->select_camera = 1;
 	scene->select_light = 0;
-	scene->texture = 0;
 	scene->hit_pt = init_hit_pt();
 	scene->selected_obj = init_selected_obj();
 	return (0);
