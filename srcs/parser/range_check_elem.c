@@ -12,9 +12,9 @@
 
 #include "parser.h"
 
-int valid_r_sph(char **str2, t_data *data)
+int	valid_r_sph(char **str2, t_data *data)
 {
-	t_sphere *sphere;
+	t_sphere	*sphere;
 
 	sphere = malloc(sizeof(t_sphere));
 	if (!sphere)
@@ -34,9 +34,9 @@ int valid_r_sph(char **str2, t_data *data)
 	return (0);
 }
 
-int valid_r_pl(char **str2, t_data *data)
+int	valid_r_pl(char **str2, t_data *data)
 {
-	t_plane *plane;
+	t_plane	*plane;
 
 	plane = malloc(sizeof(t_plane));
 	if (!plane)
@@ -55,9 +55,9 @@ int valid_r_pl(char **str2, t_data *data)
 	return (0);
 }
 
-int valid_r_cyl(char **str2, t_data *data)
+int	valid_r_cyl(char **str2, t_data *data)
 {
-	t_cylinder *cylinder;
+	t_cylinder	*cylinder;
 
 	cylinder = malloc(sizeof(t_cylinder));
 	if (!cylinder)

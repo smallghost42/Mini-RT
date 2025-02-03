@@ -91,7 +91,7 @@ int	is_valid_double(char *str, int x)
 	return (0);
 }
 
-void var_init(t_atof *var)
+void	var_init(t_atof *var)
 {
 	var->i = 0;
 	var->neg = 0;
@@ -100,30 +100,30 @@ void var_init(t_atof *var)
 	var->is_decimal = 0;
 }
 
-double ft_atof(const char *str)
+double	ft_atof(const char *str)
 {
-	t_atof *var;
+	t_atof	var;
 
-	var_init(var);
-	while (str[i] != '\0')
+	var_init(&var);
+	while (str[var.i] != '\0')
 	{
-		if (str[i] == '-' || str[i] == '+')
-			neg = 1;
-		else if (str[i] == '.')
-			is_decimal = 1;
+		if (str[var.i] == '-' || str[var.i] == '+')
+			var.neg = 1;
+		else if (str[var.i] == '.')
+			var.is_decimal = 1;
 		else
 		{
-			if (!is_decimal)
-				result = result * 10 + (str[i] - '0');
+			if (!var.is_decimal)
+				var.result = var.result * 10 + (str[var.i] - '0');
 			else
 			{
-				result += (str[i] - '0') * decimal_place;
-				decimal_place /= 10;
+				var.result += (str[var.i] - '0') * var.decimal_place;
+				var.decimal_place /= 10;
 			}
 		}
-		i++;
+		var.i++;
 	}
-	if (neg)
-		return (-result);
-	return (result);
+	if (var.neg)
+		return (-var.result);
+	return (var.result);
 }
