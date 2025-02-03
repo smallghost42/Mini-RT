@@ -12,10 +12,10 @@
 
 #include "parser.h"
 
-void	free_data_plane(t_data *data)
+void free_data_plane(t_data *data)
 {
-	t_plane	*tmp;
-	t_plane	*tmp2;
+	t_plane *tmp;
+	t_plane *tmp2;
 
 	tmp = NULL;
 	if (data->shape->plane)
@@ -30,10 +30,10 @@ void	free_data_plane(t_data *data)
 		free(data->shape->plane);
 }
 
-void	free_data_sphere(t_data *data)
+void free_data_sphere(t_data *data)
 {
-	t_sphere	*tmp;
-	t_sphere	*tmp2;
+	t_sphere *tmp;
+	t_sphere *tmp2;
 
 	tmp = NULL;
 	if (data->shape->sphere)
@@ -48,13 +48,13 @@ void	free_data_sphere(t_data *data)
 		free(data->shape->sphere);
 }
 
-void	free_data_cylinder(t_data *data)
+void free_data_cylinder(t_data *data)
 {
-	t_cylinder	*tmp;
-	t_cylinder	*tmp2;
+	t_cylinder *tmp;
+	t_cylinder *tmp2;
 
 	tmp = NULL;
-	if (data->shape->plane)
+	if (data->shape->cylinder)
 		tmp = data->shape->cylinder->next;
 	while (tmp != NULL)
 	{
@@ -66,10 +66,10 @@ void	free_data_cylinder(t_data *data)
 		free(data->shape->cylinder);
 }
 
-void	free_scene_data(t_data *data)
+void free_scene_data(t_data *data)
 {
 	if (!data)
-		return ;
+		return;
 	if (data->ambient_lightning)
 		free(data->ambient_lightning);
 	if (data->camera)
