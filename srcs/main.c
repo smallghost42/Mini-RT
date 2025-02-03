@@ -12,11 +12,11 @@
 
 #include "minirt.h"
 
-int init_mlx(t_scene *scene)
+int	init_mlx(t_scene *scene)
 {
-	int *_bpp;
-	int *_line_length;
-	int *_endian;
+	int	*_bpp;
+	int	*_line_length;
+	int	*_endian;
 
 	scene->mlx = mlx_init();
 	if (!scene->mlx)
@@ -30,10 +30,10 @@ int init_mlx(t_scene *scene)
 	return (0);
 }
 
-int add_data(int argc, char **argv, t_scene *scene)
+int	add_data(int argc, char **argv, t_scene *scene)
 {
-	t_data *data;
-	int parse_error;
+	t_data	*data;
+	int		parse_error;
 
 	data = malloc(sizeof(t_data));
 	if (!data)
@@ -54,9 +54,9 @@ int add_data(int argc, char **argv, t_scene *scene)
 	return (0);
 }
 
-int main(int argc, char **argv)
+int	main(int argc, char **argv)
 {
-	t_scene scene;
+	t_scene	scene;
 
 	if (argc != 2)
 	{
