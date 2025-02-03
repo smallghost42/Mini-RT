@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 09:13:48 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/01 08:29:48 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/03 14:10:23 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,20 +15,23 @@
 int	sphere_shadow(t_sphere *spheres, t_ray ray, double distance, t_shape *shape)
 {
 	double		d;
-	double		radius;
-	t_vec3		center;
 	t_sphere	*sphere_next;
 
+	if (shape->sphere)
+	{
+		d = sphere_ray_hit_distance(ray, shape->sphere->center,
+				shape->sphere->radius);
+		if (d > EPSILON && d + EPSILON < distance)
+			return (0);
+	}
 	while (spheres)
 	{
 		if (shape->sphere != NULL && shape->sphere == spheres)
 			spheres = spheres->next;
 		if (spheres == NULL)
 			break ;
-		center = spheres->center;
-		radius = spheres->radius;
-		d = sphere_ray_hit_distance(ray, center, radius);
-		if (d > EPSILON && d < distance - EPSILON)
+		d = sphere_ray_hit_distance(ray, spheres->center, spheres->radius);
+		if (d > EPSILON && d + EPSILON < distance)
 			return (1);
 		spheres = spheres->next;
 	}
@@ -40,6 +43,13 @@ int	plane_shadow(t_plane *planes, t_ray ray, double distance, t_shape *shape)
 	double	d;
 	t_plane	*plane_next;
 
+	if (shape->plane)
+	{
+		d = plane_ray_hit_distance(ray, shape->plane->center,
+				shape->plane->orientation);
+		if (d > EPSILON && d + EPSILON < distance)
+			return (0);
+	}
 	while (planes)
 	{
 		if (shape->plane != NULL && shape->plane == planes)
@@ -47,7 +57,7 @@ int	plane_shadow(t_plane *planes, t_ray ray, double distance, t_shape *shape)
 		if (planes == NULL)
 			break ;
 		d = plane_ray_hit_distance(ray, planes->center, planes->orientation);
-		if (d > EPSILON && d < distance - EPSILON)
+		if (d > EPSILON && d + EPSILON < distance)
 			return (1);
 		planes = planes->next;
 	}
@@ -60,6 +70,12 @@ int	cylinder_shadow(t_cylinder *cylinders, t_ray ray, double distance,
 	double		d;
 	t_cylinder	*cylinder_next;
 
+	if (shape->cylinder)
+	{
+		d = cylinder_ray_hit_distance(ray, shape->cylinder);
+		if (d > EPSILON && d + EPSILON < distance)
+			return (0);
+	}
 	while (cylinders)
 	{
 		if (shape->cylinder != NULL && shape->cylinder == cylinders)
@@ -67,7 +83,7 @@ int	cylinder_shadow(t_cylinder *cylinders, t_ray ray, double distance,
 		if (cylinders == NULL)
 			break ;
 		d = cylinder_ray_hit_distance(ray, cylinders);
-		if (d > EPSILON && d < distance - EPSILON)
+		if (d > EPSILON && d + EPSILON < distance)
 			return (1);
 		cylinders = cylinders->next;
 	}
