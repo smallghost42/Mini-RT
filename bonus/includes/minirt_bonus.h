@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/01 22:48:54 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/04 13:49:42 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/04 15:09:01 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@
 
 # define COLOR 10523517
 
-# define SHADOW_COEF 0.1
+# define SHADOW_COEF 0.01
 
 # define EPSILON 1e-4
 

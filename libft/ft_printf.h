@@ -24,7 +24,7 @@
 
 # define LONG_MAXS 9223372036854775807
 
-#include <stdarg.h>
+# include <stdarg.h>
 
 int	ft_printf(const char *format, ...);
 int	ft_is_error(const char *s, va_list arg);

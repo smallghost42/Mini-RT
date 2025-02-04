@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/01 10:31:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/04 10:30:08 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/04 15:02:34 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,16 +58,13 @@ t_color	add_diffuse_light(t_light *light, t_color obj_color, double brightness)
 {
 	double	ratio;
 	t_color	color;
-	// t_color	light_color;
+	t_color	light_color;
 
-	// light_color = light->color;
+	light_color = light->color;
 	ratio = light->brightness_ratio;
-	// color.r = obj_color.r * light_color.r * ratio * brightness / 255.0;
-	// color.g = obj_color.g * light_color.g * ratio * brightness / 255.0;
-	// color.b = obj_color.b * light_color.b * ratio * brightness / 255.0;
-	color.r = obj_color.r * ratio * brightness;
-	color.g = obj_color.g * ratio * brightness;
-	color.b = obj_color.b * ratio * brightness;
+	color.r = obj_color.r * light_color.r * ratio * brightness / 255.0;
+	color.g = obj_color.g * light_color.g * ratio * brightness / 255.0;
+	color.b = obj_color.b * light_color.b * ratio * brightness / 255.0;
 	return (color);
 }
 
@@ -79,9 +76,6 @@ t_color	add_specular_light(t_light *light, t_color obj_color, double shiness)
 
 	light_color = light->color;
 	ratio = light->brightness_ratio;
-	// color.r = obj_color.r * light_color.r * ratio * shiness / 255.0;
-	// color.g = obj_color.g * light_color.g * ratio * shiness / 255.0;
-	// color.b = obj_color.b * light_color.b * ratio * shiness / 255.0;
 	color.r = light_color.r * ratio * shiness;
 	color.g = light_color.g * ratio * shiness;
 	color.b = light_color.b * ratio * shiness;
