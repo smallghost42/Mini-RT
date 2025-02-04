@@ -15,11 +15,13 @@
 int	check_file_extention(char *filename)
 {
 	char	*str;
+	char	*str2;
 
 	if (ft_strlen(filename) < 4)
 		return (1);
 	str = ft_substr(filename, ft_strlen(filename) - 3, 3);
-	if (ft_strcmp(str, ".rt"))
+	str2 = ft_substr(filename, ft_strlen(filename) - 4, 4);
+	if (ft_strcmp(str, ".rt") || !ft_strcmp(str2, "/.rt"))
 	{
 		free(str);
 		return (1);
