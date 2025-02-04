@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/07 13:57:36 by ferafano          #+#    #+#             */
-/*   Updated: 2025/02/04 10:29:05 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/04 14:23:38 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ int	check_first_and_count_param(char *str, t_count *count, t_data *data)
 	str2 = ft_split(str, ' ');
 	if (!str2)
 		return (1);
-	while (str2[i])
+	while (str2[i] && ft_strcmp(str2[i], "\n"))
 		i++;
 	if (ft_switch(count, data, i, str2) != 1)
 		;
