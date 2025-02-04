@@ -31,7 +31,7 @@ NAME = miniRT
 BONUS = miniRT_bonus
 
 %.o: %.c
-	@$(CC) ${CFLAGS} -I/usr/include -I${MLX_PATH} -Ilibft -O3 -c $< -o $@
+	@$(CC) ${CFLAGS} -I/usr/include -Ilibft -O3 -c $< -o $@
 
 all: ${NAME}
 
