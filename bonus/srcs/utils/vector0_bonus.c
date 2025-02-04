@@ -1,0 +1,54 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   vector0_bonus.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/17 08:36:49 by trazanad          #+#    #+#             */
+/*   Updated: 2025/02/04 10:32:45 by trazanad         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "minirt_bonus.h"
+
+t_vec3	vec3_create(double x, double y, double z)
+{
+	t_vec3	vector;
+
+	vector.x = x;
+	vector.y = y;
+	vector.z = z;
+	return (vector);
+}
+
+double	vec3_norm(t_vec3 vector)
+{
+	double	sum;
+
+	sum = vector.x * vector.x + vector.y * vector.y + vector.z * vector.z;
+	return (sqrt(sum));
+}
+
+t_vec3	vec3_normalize(t_vec3 vector)
+{
+	double	vector_norm;
+
+	vector_norm = vec3_norm(vector);
+	return (vec3_scalar_mult(vector, 1.0f / vector_norm));
+}
+
+double	vec3_dot_product(t_vec3 u, t_vec3 v)
+{
+	return (u.x * v.x + u.y * v.y + u.z * v.z);
+}
+
+t_vec3	vec3_cross_product(t_vec3 u, t_vec3 v)
+{
+	t_vec3	vector;
+
+	vector.x = u.y * v.z - u.z * v.y;
+	vector.y = u.z * v.x - u.x * v.z;
+	vector.z = u.x * v.y - u.y * v.x;
+	return (vector);
+}
