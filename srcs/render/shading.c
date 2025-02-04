@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/01 08:38:30 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/02 08:27:09 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/04 09:31:44 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,9 +30,9 @@ t_color	add_diffuse_light(t_light *light, t_color obj_color, double brightness)
 {
 	double	ratio;
 	t_color	color;
-	t_color	light_color;
+	// t_color	light_color;
 
-	light_color = light->color;
+	// light_color = light->color;
 	ratio = light->brightness_ratio;
 	// color.r = obj_color.r * light_color.r * ratio * brightness / 255.0;
 	// color.g = obj_color.g * light_color.g * ratio * brightness / 255.0;

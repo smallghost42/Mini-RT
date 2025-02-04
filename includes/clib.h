@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/23 11:44:43 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/01 08:15:40 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/04 09:40:17 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 # define CLIB_H
 
-# include "../lib/libft/libft.h"
+# include "../libft/libft.h"
 # include <X11/keysym.h>
 # include <X11/keysymdef.h>
 # include <ctype.h>

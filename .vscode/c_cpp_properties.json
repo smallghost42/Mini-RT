@@ -4,8 +4,8 @@
         "name": "Linux",
         "includePath": [
           "${workspaceFolder}/includes",
-          "${workspaceFolder}/lib/mlx",
-          "${workspaceFolder}/lib/libft"
+          "${workspaceFolder}/mlx",
+          "${workspaceFolder}/libft"
         ],
         "defines": [],
         "compilerPath": "/usr/bin/cc",

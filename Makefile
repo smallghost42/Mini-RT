@@ -10,13 +10,13 @@ CFLAGS = -Werror -Wextra -Werror -Iincludes -I${MLX_PATH} -g
 
 MLX_FLAGS = -L${MLX_PATH} -lmlx -L/usr/lib -Imlx -lXext -lX11 -lm -lz
 
-MLX_PATH = ./lib/mlx
+MLX_PATH = ./mlx
 
 MLX_NAME = libmlx.a
 
 MLX = ${MLX_PATH}/${MLX_NAME}
 
-LIBFT_PATH = ./lib/libft
+LIBFT_PATH = ./libft
 
 LIBFT_NAME = libft.a
 
