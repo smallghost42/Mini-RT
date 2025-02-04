@@ -24,9 +24,11 @@ int	check_file_extention(char *filename)
 	if (ft_strcmp(str, ".rt") || !ft_strcmp(str2, "/.rt"))
 	{
 		free(str);
+		free(str2);
 		return (1);
 	}
 	free(str);
+	free(str2);
 	return (0);
 }
 
