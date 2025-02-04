@@ -11,19 +11,19 @@
 /* ************************************************************************** */
 
 #ifndef GET_NEXT_LINE_H
-#define GET_NEXT_LINE_H
+# define GET_NEXT_LINE_H
 
-#include <fcntl.h>
-#include <stdlib.h>
-#include <unistd.h>
+# include <fcntl.h>
+# include <stdlib.h>
+# include <unistd.h>
 
-size_t ft_strlen1(const char *s);
-char *get_next_line(int fd);
-char *ft_copy_nl(char *line);
-char *ft_read(int fd, char *buf, char *backup, int Buff);
-char *ft_substr1(char const *s, unsigned int start, size_t len);
-char *ft_is_new_line(const char *s);
-char *ft_add_null(void);
-char *ft_join(char const *s1, char const *s2);
+size_t	ft_strlen1(const char *s);
+char	*get_next_line(int fd);
+char	*ft_copy_nl(char *line);
+char	*ft_read(int fd, char *buf, char *backup, int Buff);
+char	*ft_substr1(char const *s, unsigned int start, size_t len);
+char	*ft_is_new_line(const char *s);
+char	*ft_add_null(void);
+char	*ft_join(char const *s1, char const *s2);
 
 #endif

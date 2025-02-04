@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/08 08:03:42 by trazanad          #+#    #+#             */
-/*   Updated: 2024/08/02 12:04:44 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/04 12:50:31 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@
 # define UNSIGNED_MAXS 4294967296
 
 # define LONG_MAXS 9223372036854775807
+
+#include <stdarg.h>
 
 int	ft_printf(const char *format, ...);
 int	ft_is_error(const char *s, va_list arg);

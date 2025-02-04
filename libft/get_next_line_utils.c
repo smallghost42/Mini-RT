@@ -12,7 +12,7 @@
 
 #include "get_next_line.h"
 
-char *ft_is_new_line(const char *s)
+char	*ft_is_new_line(const char *s)
 {
 	while (*s)
 	{
@@ -23,10 +23,10 @@ char *ft_is_new_line(const char *s)
 	return (NULL);
 }
 
-char *ft_add_null(void)
+char	*ft_add_null(void)
 {
-	int i;
-	char *new;
+	int		i;
+	char	*new;
 
 	i = 0;
 	new = malloc(1);
@@ -36,11 +36,11 @@ char *ft_add_null(void)
 	return (new);
 }
 
-char *ft_substr1(char const *s, unsigned int start, size_t len)
+char	*ft_substr1(char const *s, unsigned int start, size_t len)
 {
-	size_t i;
-	size_t j;
-	char *new;
+	size_t	i;
+	size_t	j;
+	char	*new;
 
 	new = malloc((len + 1) * sizeof(char));
 	if (new == 0)
@@ -60,12 +60,12 @@ char *ft_substr1(char const *s, unsigned int start, size_t len)
 	return (new);
 }
 
-char *ft_join(char const *s1, char const *s2)
+char	*ft_join(char const *s1, char const *s2)
 {
-	int i;
-	int j;
-	char *new;
-	int len;
+	int		i;
+	int		j;
+	char	*new;
+	int		len;
 
 	i = 0;
 	j = 0;
