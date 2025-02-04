@@ -1,0 +1,21 @@
+{
+    "files.associations": {
+        "minirt.h": "c",
+        "parser.h": "c",
+        "array": "c",
+        "string": "c",
+        "string_view": "c",
+        "span": "c",
+        "shape.h": "c",
+        "variant": "c",
+        "random": "c",
+        "limits": "c",
+        "algorithm": "c",
+        "test.h": "c",
+        "*.dude": "cpp",
+        "iterator": "c",
+        "ranges": "c",
+        "cmath": "c",
+        "color.h": "c"
+    }
+}
