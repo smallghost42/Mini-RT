@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/23 11:18:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/03 04:37:26 by ferafano         ###   ########.fr       */
+/*   Updated: 2025/02/05 12:48:24 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,6 +76,7 @@ int	check_file_content(int file, t_data *data)
 	if (str == NULL)
 	{
 		ft_perror("Error , empty line ", 22);
+		free(count);
 		return (1);
 	}
 	if (check_first_word_and_count_a_c_l(str, file, data, count))
