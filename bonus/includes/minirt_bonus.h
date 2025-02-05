@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/01 22:48:54 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/04 15:09:01 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/05 09:08:43 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 
 # define WIN_HEIGHT 480
 
-# define PI 3.14162
+# define PI 3.141592
 
 # define COLOR 10523517
 

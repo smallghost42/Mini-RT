@@ -6,15 +6,12 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/07 20:49:52 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/04 10:33:00 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/05 09:07:33 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt_bonus.h"
 
-/*
-	add shadowing + color for handling shadowing on specular
-*/
 int	init_mlx(t_scene *scene)
 {
 	int	*_bpp;

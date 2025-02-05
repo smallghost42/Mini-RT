@@ -28,7 +28,7 @@ LIBFT = ${LIBFT_PATH}/${LIBFT_NAME}
 
 NAME = miniRT
 
-BONUS = miniRT_bonus
+NAME_BONUS = miniRT_bonus
 
 %.o: %.c
 	@$(CC) ${CFLAGS} -I/usr/include -Ilibft -O3 -c $< -o $@
@@ -44,11 +44,11 @@ $(NAME):  ${OBJS} ${LIBFT}  ${MLX}
 	@$(CC) ${CFLAGS} ${OBJS}  ${MLX_FLAGS} -L${LIBFT_PATH} -lft -Ilibft -o $(NAME)
 	@echo "Build success!!!!!!!!"
 
-$(BONUS):  ${BONUS_OBJS} ${LIBFT}  ${MLX} 
-	@$(CC) ${CFLAGS} ${BONUS_OBJS}  ${MLX_FLAGS} -L${LIBFT_PATH} -lft -Ilibft -o $(BONUS)
+$(NAME_BONUS):  ${BONUS_OBJS} ${LIBFT}  ${MLX} 
+	@$(CC) ${CFLAGS} ${BONUS_OBJS}  ${MLX_FLAGS} -L${LIBFT_PATH} -lft -Ilibft -o $(NAME_BONUS)
 	@echo "Build success!!!!!!!!"
 
-bonus: ${BONUS}
+bonus: ${NAME_BONUS}
 
 clean:
 		make -sC ${MLX_PATH} clean
@@ -59,6 +59,6 @@ clean:
 fclean:  clean
 		make -sC ${LIBFT_PATH} fclean
 		rm -rf ${NAME}
-		rm -rf ${BONUS}
+		rm -rf ${NAME_BONUS}
 
 re:  fclean all
