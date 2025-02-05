@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/08 07:40:16 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/04 10:30:00 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/05 15:31:00 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 void	apply_texture(t_scene *scene)
 {
-	int		mod;
 	t_shape	*shape;
 
 	shape = scene->selected_obj;

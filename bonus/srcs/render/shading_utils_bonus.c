@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/01 10:31:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/04 15:02:34 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/05 15:32:37 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,7 @@ t_color	add_ambient_light(t_ambient_lightning *ambient_light, t_color obj_color)
 
 	amb_color = ambient_light->color;
 	ratio = ambient_light->lightning_ratio;
+	color.t = 1;
 	color.r = obj_color.r * amb_color.r * ratio / 255.0;
 	color.g = obj_color.g * amb_color.g * ratio / 255.0;
 	color.b = obj_color.b * amb_color.b * ratio / 255.0;
@@ -62,6 +63,7 @@ t_color	add_diffuse_light(t_light *light, t_color obj_color, double brightness)
 
 	light_color = light->color;
 	ratio = light->brightness_ratio;
+	color.t = 1;
 	color.r = obj_color.r * light_color.r * ratio * brightness / 255.0;
 	color.g = obj_color.g * light_color.g * ratio * brightness / 255.0;
 	color.b = obj_color.b * light_color.b * ratio * brightness / 255.0;
@@ -76,6 +78,7 @@ t_color	add_specular_light(t_light *light, t_color obj_color, double shiness)
 
 	light_color = light->color;
 	ratio = light->brightness_ratio;
+	color.t = 1;
 	color.r = light_color.r * ratio * shiness;
 	color.g = light_color.g * ratio * shiness;
 	color.b = light_color.b * ratio * shiness;

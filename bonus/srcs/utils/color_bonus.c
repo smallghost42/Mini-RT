@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/07 21:03:33 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/04 10:32:10 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/05 15:25:53 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@ t_color	create_color(int r, int g, int b)
 {
 	t_color	color;
 
+	color.t = 1;
 	color.r = r;
 	color.g = g;
 	color.b = b;
@@ -42,6 +43,7 @@ t_color	color_scalar_mult(t_color color, double k)
 {
 	t_color	c;
 
+	c.t = 1;
 	c.r = roundf(color.r * k);
 	c.g = roundf(color.g * k);
 	c.b = roundf(color.b * k);

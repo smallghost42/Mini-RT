@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/01 08:38:30 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/04 12:49:11 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/05 15:29:57 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ t_color	add_ambient_light(t_ambient_lightning *ambient_light, t_color obj_color)
 
 	amb_color = ambient_light->color;
 	ratio = ambient_light->lightning_ratio;
+	color.t = 1;
 	color.r = obj_color.r * amb_color.r * ratio / 255.0;
 	color.g = obj_color.g * amb_color.g * ratio / 255.0;
 	color.b = obj_color.b * amb_color.b * ratio / 255.0;
@@ -32,6 +33,7 @@ t_color	add_diffuse_light(t_light *light, t_color obj_color, double brightness)
 	t_color	color;
 
 	ratio = light->brightness_ratio;
+	color.t = 1;
 	color.r = obj_color.r * ratio * brightness;
 	color.g = obj_color.g * ratio * brightness;
 	color.b = obj_color.b * ratio * brightness;
@@ -41,7 +43,6 @@ t_color	add_diffuse_light(t_light *light, t_color obj_color, double brightness)
 t_color	join_shade_color(t_data *data, t_hit_pt *hit_pt, double shiness,
 		double brightness)
 {
-	t_light	light;
 	t_color	rcolor;
 	t_color	new_color;
 	t_color	color[2];
@@ -49,6 +50,7 @@ t_color	join_shade_color(t_data *data, t_hit_pt *hit_pt, double shiness,
 	rcolor = get_hit_pt_color(hit_pt);
 	color[0] = add_ambient_light(data->ambient_lightning, rcolor);
 	color[1] = add_diffuse_light(data->light, rcolor, brightness);
+	new_color.t = 1;
 	new_color.r = fmin(color[0].r + color[1].r, 255);
 	new_color.g = fmin(color[0].g + color[1].g, 255);
 	new_color.b = fmin(color[0].b + color[1].b, 255);

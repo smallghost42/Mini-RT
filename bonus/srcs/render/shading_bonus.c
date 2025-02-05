@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 08:44:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/04 10:30:17 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/05 15:33:15 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 t_color	get_ambient_color(t_data *data, t_hit_pt *hit_pt)
 {
-	t_color				color;
 	t_ambient_lightning	*ambient_light;
 	t_color				surface_color;
 
@@ -23,17 +22,17 @@ t_color	get_ambient_color(t_data *data, t_hit_pt *hit_pt)
 	return (add_ambient_light(ambient_light, surface_color));
 }
 
-t_color	join_shade_color(t_data *data, t_hit_pt *hit_pt, double shiness,
+t_color	join_shade_color(t_light *light, t_hit_pt *hit_pt, double shiness,
 		double brightness)
 {
-	t_light	light;
 	t_color	rcolor;
 	t_color	new_color;
 	t_color	color[2];
 
 	rcolor = get_default_color(hit_pt->shape);
-	color[0] = add_diffuse_light(data->light, rcolor, brightness);
-	color[1] = add_specular_light(data->light, rcolor, shiness);
+	color[0] = add_diffuse_light(light, rcolor, brightness);
+	color[1] = add_specular_light(light, rcolor, shiness);
+	new_color.t = 1;
 	new_color.r = fmin(color[0].r + color[1].r, 255);
 	new_color.g = fmin(color[0].g + color[1].g, 255);
 	new_color.b = fmin(color[0].b + color[1].b, 255);
@@ -72,7 +71,7 @@ t_color	get_point_color(t_data *data, t_ray ray, t_light *light,
 	coef[1] = 0;
 	if (!is_shadowed)
 		coef[1] = get_shiness(l_vec, hit_pt->normal_vec, ray);
-	color[1] = join_shade_color(data, hit_pt, coef[1], coef[0]);
+	color[1] = join_shade_color(light, hit_pt, coef[1], coef[0]);
 	if (is_shadowed)
 		color[1] = color_scalar_mult(color[1], SHADOW_COEF);
 	color[0] = sum_color(color[0], color[1]);

@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 09:13:48 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/04 10:30:27 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/05 15:31:48 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 int	sphere_shadow(t_sphere *spheres, t_ray ray, double distance, t_shape *shape)
 {
 	double		d;
-	t_sphere	*sphere_next;
 
 	if (shape->sphere)
 	{
@@ -41,7 +40,6 @@ int	sphere_shadow(t_sphere *spheres, t_ray ray, double distance, t_shape *shape)
 int	plane_shadow(t_plane *planes, t_ray ray, double distance, t_shape *shape)
 {
 	double	d;
-	t_plane	*plane_next;
 
 	if (shape->plane)
 	{
@@ -68,7 +66,6 @@ int	cylinder_shadow(t_cylinder *cylinders, t_ray ray, double distance,
 		t_shape *shape)
 {
 	double		d;
-	t_cylinder	*cylinder_next;
 
 	if (shape->cylinder)
 	{
@@ -93,7 +90,6 @@ int	cylinder_shadow(t_cylinder *cylinders, t_ray ray, double distance,
 int	cone_shadow(t_cone *cones, t_ray ray, double distance, t_shape *shape)
 {
 	double	d;
-	t_cone	*cone_next;
 
 	if (shape->cone)
 	{
@@ -117,7 +113,6 @@ int	cone_shadow(t_cone *cones, t_ray ray, double distance, t_shape *shape)
 
 int	obj_is_shadowed(t_data *data, t_ray ray, double distance, t_shape *s)
 {
-	double	d;
 	int		shape_shadow[4];
 	t_shape	*shape;
 

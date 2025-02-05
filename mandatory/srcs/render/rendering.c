@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/08 07:40:16 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/01 09:30:54 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/05 15:29:44 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 int	get_object_color(t_data *data, t_ray ray, t_hit_pt **hit_pt)
 {
 	int		color;
-	int		is_shadowed;
 	double	shadow_coef;
 
 	color = 0;
@@ -32,10 +31,13 @@ int	pixel_color(t_data *data, t_ray ray, t_hit_pt **hit_pt)
 	double	distance;
 	t_shape	**visible_obj;
 
+	color = 0;
 	visible_obj = &((*hit_pt)->shape);
 	distance = get_object_distance(data, ray, visible_obj);
 	if (distance == INFINITY || distance < 0)
 		return (-1);
+	(*hit_pt)->distance = distance;
+	(*hit_pt)->pt = ray_intersection_pt(ray, distance);
 	update_hit_pt(hit_pt, distance, ray, data->light);
 	color = get_object_color(data, ray, hit_pt);
 	return (color);
