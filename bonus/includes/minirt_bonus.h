@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/01 22:48:54 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/06 09:49:40 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 10:53:42 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,7 @@ int				obj_is_shadowed(t_data *data, t_ray ray, double distance,
 t_color			sum_color(t_color c, t_color d);
 double			get_diffuse_brightness(t_vec3 lightvec, t_vec3 normal_vec);
 double			get_shiness(t_vec3 lightvec, t_vec3 normal_vec, t_ray ray);
-int				get_object_color(t_data *data, t_ray ray, t_hit_pt **hit_pt);
+int				get_object_color(t_scene *scene, t_ray ray, t_hit_pt **hit_pt);
 double			get_diffuse_brightness(t_vec3 lightvec, t_vec3 normal_vec);
 double			get_shiness(t_vec3 lightvec, t_vec3 normal_vec, t_ray ray);
 t_color			add_ambient_light(t_ambient_lightning *ambient_light,
@@ -91,6 +91,13 @@ t_color			add_ambient_light(t_ambient_lightning *ambient_light,
 t_color			add_diffuse_light(t_light *light, t_color obj_color,
 					double brightness);
 t_color			add_specular_light(t_light *light, double shiness);
+
+/*color*/
+t_color			color_scalar_mult(t_color color, double k);
+int				join_color(t_color color);
+t_color			create_color(int r, int g, int b);
+t_color			split_color(int color);
+t_color			get_default_color(t_shape *shape);
 
 /*shapes*/
 double			get_object_distance(t_data *data, t_ray ray,
@@ -109,13 +116,6 @@ t_vec3			sphere_normal_vec(t_ray ray, double distance, t_sphere *sphere);
 double			cone_ray_hit_distance(t_ray ray, t_cone *cone);
 t_vec3			cone_normal_vec(t_ray ray, t_cone *cone, double distance,
 					t_light *light);
-
-/*color*/
-t_color			color_scalar_mult(t_color color, double k);
-int				join_color(t_color color);
-t_color			create_color(int r, int g, int b);
-t_color			split_color(int color);
-t_color			get_default_color(t_shape *shape);
 
 /*hooks*/
 int				on_destroy(t_scene *scene);
@@ -172,8 +172,7 @@ t_vec3			vec3_create(double x, double y, double z);
 t_shape			*init_selected_obj(void);
 t_hit_pt		*init_hit_pt(void);
 void			init_visible_obj(t_shape **visible_obj);
-void			update_hit_pt(t_hit_pt **hit_pt, double distance, t_ray ray,
-					t_light *light);
+void			update_hit_pt(t_scene* scene, t_hit_pt **hit_pt, t_ray ray, t_light *light);
 void			free_hit_pt(t_hit_pt *hit_pt);
 
 /*checkerboard*/
@@ -184,5 +183,8 @@ int				pl_uv_pattern_at(int width, int height, t_hit_pt *hit_pt,
 t_color			pl_pattern_color(int width, int height, t_hit_pt *hit_pt);
 t_color			cy_pattern_color(int width, int height, t_hit_pt *hit_pt);
 t_color			co_pattern_color(int width, int height, t_hit_pt *hit_pt);
+
+/*bump*/
+t_vec3	sp_bump_normal_vec(t_scene* scene, t_ray ray, double distance);
 
 #endif

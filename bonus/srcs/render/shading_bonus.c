@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 08:44:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/06 09:49:57 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 10:53:15 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,17 +78,17 @@ t_color	get_point_color(t_data *data, t_ray ray, t_light *light,
 	return (color[0]);
 }
 
-int	get_object_color(t_data *data, t_ray ray, t_hit_pt **hit_pt)
+int	get_object_color(t_scene *scene, t_ray ray, t_hit_pt **hit_pt)
 {
 	t_color	color[2];
 	t_light	*light;
 
-	light = data->light;
-	color[0] = get_ambient_color(data, *hit_pt);
+	light = scene->data->light;
+	color[0] = get_ambient_color(scene->data, *hit_pt);
 	while (light)
 	{
-		update_hit_pt(hit_pt, (*hit_pt)->distance, ray, light);
-		color[1] = get_point_color(data, ray, light, *hit_pt);
+		update_hit_pt(scene, hit_pt, ray, light);
+		color[1] = get_point_color(scene->data, ray, light, *hit_pt);
 		color[0] = sum_color(color[0], color[1]);
 		light = light->next;
 	}

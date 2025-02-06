@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 08:34:13 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/04 10:32:31 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 10:52:01 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,18 +58,19 @@ void	init_visible_obj(t_shape **visible_obj)
 	(*visible_obj)->cone = NULL;
 }
 
-void	update_hit_pt(t_hit_pt **hit_pt, double distance, t_ray ray,
-		t_light *light)
+void	update_hit_pt(t_scene* scene, t_hit_pt **hit_pt, t_ray ray, t_light *light)
 {
+	double	distance;
 	t_shape	*shape;
 
 	shape = (*hit_pt)->shape;
+	distance = (*hit_pt)->distance;
 	if (!shape)
 		return ;
 	if (shape->plane)
 		(*hit_pt)->normal_vec = plane_normal_vec(shape->plane, light);
 	else if (shape->sphere)
-		(*hit_pt)->normal_vec = sphere_normal_vec(ray, distance, shape->sphere);
+		(*hit_pt)->normal_vec = sp_bump_normal_vec(scene, ray, distance);
 	else if (shape->cylinder)
 		(*hit_pt)->normal_vec = cylinder_normal_vec(ray, shape->cylinder,
 				distance, light);
