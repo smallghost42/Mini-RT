@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/28 13:56:42 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/04 10:29:52 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 15:35:31 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ int	pl_uv_pattern_at(int width, int height, t_hit_pt *hit_pt, t_plane *plane)
 	return (uv_pattern_at(width, height, uv[0], uv[1]));
 }
 
-t_color	pattern_color(int width, int height, t_hit_pt *hit_pt)
+t_color	pattern_color(t_scene *scene, int width, int height, t_hit_pt *hit_pt)
 {
 	t_color	color;
 	t_shape	*shape;
@@ -87,7 +87,12 @@ t_color	pattern_color(int width, int height, t_hit_pt *hit_pt)
 	if (!shape)
 		return (color);
 	if (shape->sphere)
-		color = sp_pattern_color(width, height, hit_pt);
+	{
+		if (scene->bump && scene->bump_image)
+			color = sp_texture_color(scene, hit_pt);
+		else
+			color = sp_pattern_color(width, height, hit_pt);
+	}
 	else if (shape->plane)
 		color = pl_pattern_color(width, height, hit_pt);
 	else if (shape->cylinder)

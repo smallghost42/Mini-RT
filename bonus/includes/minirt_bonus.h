@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/01 22:48:54 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/06 10:53:42 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 15:34:45 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -172,11 +172,13 @@ t_vec3			vec3_create(double x, double y, double z);
 t_shape			*init_selected_obj(void);
 t_hit_pt		*init_hit_pt(void);
 void			init_visible_obj(t_shape **visible_obj);
-void			update_hit_pt(t_scene* scene, t_hit_pt **hit_pt, t_ray ray, t_light *light);
+void			update_hit_pt(t_scene *scene, t_hit_pt **hit_pt, t_ray ray,
+					t_light *light);
 void			free_hit_pt(t_hit_pt *hit_pt);
 
 /*checkerboard*/
-t_color			pattern_color(int width, int height, t_hit_pt *hit_pt);
+t_color			pattern_color(t_scene *scene, int width, int height,
+					t_hit_pt *hit_pt);
 int				uv_pattern_at(int width, int height, double u, double v);
 int				pl_uv_pattern_at(int width, int height, t_hit_pt *hit_pt,
 					t_plane *plane);
@@ -185,6 +187,8 @@ t_color			cy_pattern_color(int width, int height, t_hit_pt *hit_pt);
 t_color			co_pattern_color(int width, int height, t_hit_pt *hit_pt);
 
 /*bump*/
-t_vec3	sp_bump_normal_vec(t_scene* scene, t_ray ray, double distance);
+t_color			get_color_at(t_scene *scene, int x, int y);
+t_color			sp_texture_color(t_scene *scene, t_hit_pt *hit_pt);
+t_vec3			sp_bump_normal_vec(t_scene *scene, t_ray ray, double distance);
 
 #endif

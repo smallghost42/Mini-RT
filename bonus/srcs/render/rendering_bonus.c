@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/08 07:40:16 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/06 10:53:49 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 15:35:16 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,13 +18,13 @@ void	apply_texture(t_scene *scene)
 
 	shape = scene->selected_obj;
 	if (shape->sphere)
-		shape->sphere->color = pattern_color(30, 30, scene->hit_pt);
+		shape->sphere->color = pattern_color(scene, 30, 30, scene->hit_pt);
 	else if (shape->plane)
-		shape->plane->color = pattern_color(2, 2, scene->hit_pt);
+		shape->plane->color = pattern_color(scene, 2, 2, scene->hit_pt);
 	else if (shape->cylinder)
-		shape->cylinder->color = pattern_color(50, 50, scene->hit_pt);
+		shape->cylinder->color = pattern_color(scene, 50, 50, scene->hit_pt);
 	else if (shape->cone)
-		shape->cone->color = pattern_color(70, 70, scene->hit_pt);
+		shape->cone->color = pattern_color(scene, 70, 70, scene->hit_pt);
 }
 
 void	restore_color(t_shape *shape, t_color color)

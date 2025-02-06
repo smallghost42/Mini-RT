@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 08:34:13 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/06 10:52:01 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 15:37:53 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,8 @@ void	init_visible_obj(t_shape **visible_obj)
 	(*visible_obj)->cone = NULL;
 }
 
-void	update_hit_pt(t_scene* scene, t_hit_pt **hit_pt, t_ray ray, t_light *light)
+void	update_hit_pt(t_scene *scene, t_hit_pt **hit_pt, t_ray ray,
+		t_light *light)
 {
 	double	distance;
 	t_shape	*shape;
