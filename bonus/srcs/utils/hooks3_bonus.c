@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/01 10:42:27 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/06 08:43:53 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 08:54:11 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,11 @@ int	apply_bump(t_scene* scene)
 {
 	if (camera_selected(scene) || scene->select_light)
 		return (1);
+	if (!scene->bump_image)
+	{
+		scene->bump = 0;
+		return (1);
+	}
 	scene->bump = !scene->bump;
 	reset_img(scene);
 	return (0);
