@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/01 22:48:54 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/05 09:08:43 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 08:47:58 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,10 @@ typedef struct s_scene
 	int			select_light;
 	int			reverse;
 	int			texture;
+	int			bump;
+	int			w_image;
+	int			h_image;
+	void		*bump_image;
 	t_data		*data;
 	t_shape		*selected_obj;
 	t_hit_pt	*hit_pt;
@@ -134,6 +138,7 @@ int				apply_resize(t_scene *scene, int keycode);
 int				translate_light(t_scene *scene, t_vec3 (*f)(t_vec3, double),
 					double param);
 int				change_texture(t_scene *scene);
+int				apply_bump(t_scene* scene);
 
 /*image_plane*/
 double			get_x_projected(int x, int fov);

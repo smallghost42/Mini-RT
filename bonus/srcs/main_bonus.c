@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/07 20:49:52 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/05 09:07:33 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 08:47:27 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,15 @@ int	count_light(t_light *light)
 	return (count);
 }
 
+int	init_bump(t_scene *scene)
+{
+	scene->bump = 0;
+	scene->w_image = 0;
+	scene->h_image = 0;
+	scene->bump_image = NULL; /*to fix*/
+	return (0);
+}
+
 int	add_data(int argc, char **argv, t_scene *scene)
 {
 	t_data	*data;
@@ -70,6 +79,7 @@ int	add_data(int argc, char **argv, t_scene *scene)
 	scene->light_nb = count_light(scene->data->light);
 	scene->hit_pt = init_hit_pt();
 	scene->selected_obj = init_selected_obj();
+	init_bump(scene);
 	return (0);
 }
 

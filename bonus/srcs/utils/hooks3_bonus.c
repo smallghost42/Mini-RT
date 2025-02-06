@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/01 10:42:27 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/04 10:32:26 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 08:43:53 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,15 @@ int	change_texture(t_scene *scene)
 	if (camera_selected(scene) || scene->select_light)
 		return (1);
 	scene->texture = !scene->texture;
+	reset_img(scene);
+	return (0);
+}
+
+int	apply_bump(t_scene* scene)
+{
+	if (camera_selected(scene) || scene->select_light)
+		return (1);
+	scene->bump = !scene->bump;
 	reset_img(scene);
 	return (0);
 }
