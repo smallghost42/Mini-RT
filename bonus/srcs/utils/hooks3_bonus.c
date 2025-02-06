@@ -56,7 +56,7 @@ int	change_texture(t_scene *scene)
 	return (0);
 }
 
-int	apply_bump(t_scene* scene)
+int	apply_bump(t_scene *scene)
 {
 	if (camera_selected(scene) || scene->select_light)
 		return (1);

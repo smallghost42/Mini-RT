@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/07 20:49:52 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/06 09:12:38 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 09:46:02 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 int	init_bump(t_scene *scene)
 {
-	int				status;
-	static char*	texture = "texture.xpm";
+	int			status;
+	static char	*texture = "texture.xpm";
 
 	status = 0;
 	scene->bump = 0;
@@ -28,7 +28,8 @@ int	init_bump(t_scene *scene)
 		perror("Bump map warning: ");
 		return (1);
 	}
-	scene->bump_image = mlx_xpm_file_to_image(scene->mlx, texture, &scene->w_image, &scene->h_image);
+	scene->bump_image = mlx_xpm_file_to_image(scene->mlx, texture,
+			&scene->w_image, &scene->h_image);
 	return (0);
 }
 
@@ -68,7 +69,7 @@ int	count_light(t_light *light)
 	return (count);
 }
 
-int	add_data(int argc, char **argv, t_scene *scene)
+int	add_data(char **argv, t_scene *scene)
 {
 	t_data	*data;
 	int		parse_error;
@@ -103,7 +104,7 @@ int	main(int argc, char **argv)
 		ft_putstr_fd("Error: invalid number of argument!\n", 2);
 		exit(EXIT_FAILURE);
 	}
-	add_data(argc, argv, &scene);
+	add_data(argv, &scene);
 	init_mlx(&scene);
 	render_scene(&scene);
 	print_direction();

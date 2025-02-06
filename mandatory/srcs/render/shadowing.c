@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 09:13:48 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/05 15:30:19 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 09:53:03 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,14 +101,12 @@ int	obj_is_shadowed(t_data *data, t_ray ray, double distance, t_shape *s)
 	return (0);
 }
 
-int	is_obj_shadowed(t_data *data, t_ray ray, t_hit_pt **hit_pt)
+int	is_obj_shadowed(t_data *data, t_hit_pt **hit_pt)
 {
-	int		is_shadowed;
 	t_vec3	lightvec;
 	t_ray	ray_2;
 	t_light	*light;
 
-	is_shadowed = 0;
 	light = data->light;
 	lightvec = vec3_substract(light->position, (*hit_pt)->pt);
 	ray_2.origin = vec3_add((*hit_pt)->pt,

@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 09:20:15 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/04 10:32:18 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 09:46:40 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,7 @@ int	translate_cone(t_scene *scene, t_vec3 (*f)(t_vec3, double), double param)
 		new_pos = f(select_obj->plane->center, param);
 		select_obj->plane->center = new_pos;
 	}
+	return (0);
 }
 
 int	translate_shape(t_scene *scene, t_vec3 (*f)(t_vec3, double), double param)

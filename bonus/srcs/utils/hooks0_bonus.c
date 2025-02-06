@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 13:50:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/06 08:42:18 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 09:45:30 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,6 +112,7 @@ int	on_keydown(int keycode, t_scene *scene)
 
 int	mouse_hook(int button, int x, int y, void *param)
 {
+	(void)button;
 	select_object(x, y, (t_scene *)param);
 	reset_img((t_scene *)param);
 	return (0);

@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/01 22:48:54 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/06 08:47:58 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 09:49:40 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,8 +90,7 @@ t_color			add_ambient_light(t_ambient_lightning *ambient_light,
 					t_color obj_color);
 t_color			add_diffuse_light(t_light *light, t_color obj_color,
 					double brightness);
-t_color			add_specular_light(t_light *light, t_color obj_color,
-					double shiness);
+t_color			add_specular_light(t_light *light, double shiness);
 
 /*shapes*/
 double			get_object_distance(t_data *data, t_ray ray,
@@ -138,7 +137,7 @@ int				apply_resize(t_scene *scene, int keycode);
 int				translate_light(t_scene *scene, t_vec3 (*f)(t_vec3, double),
 					double param);
 int				change_texture(t_scene *scene);
-int				apply_bump(t_scene* scene);
+int				apply_bump(t_scene *scene);
 
 /*image_plane*/
 double			get_x_projected(int x, int fov);

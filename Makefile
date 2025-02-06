@@ -10,7 +10,7 @@ CC = gcc
 
 RM = rm -f
 
-CFLAGS = -Werror -Wextra -Werror -Imandatory/includes -Ibonus/includes -I${MLX_PATH}
+CFLAGS = -Wall -Wextra -Werror -Imandatory/includes -Ibonus/includes -I${MLX_PATH}
 
 MLX_FLAGS = -L${MLX_PATH} -lmlx -L/usr/lib -Imlx -lXext -lX11 -lm -lz
 

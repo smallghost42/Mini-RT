@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/01 08:36:27 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/01 08:37:10 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 09:53:26 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,12 +50,9 @@ t_vec3	cylinder_normal_vec(t_ray ray, t_cylinder *cylinder, double distance,
 	t_vec3	res[2];
 	t_vec3	intersected_pt;
 	t_vec3	cylinder_vec[2];
-	double	cylinder_params[2];
 
 	cylinder_vec[0] = cylinder->center;
 	cylinder_vec[1] = cylinder->orientation;
-	cylinder_params[0] = cylinder->radius;
-	cylinder_params[1] = cylinder->height;
 	intersected_pt = ray_intersection_pt(ray, distance);
 	m = cylinder_pt_height(ray, cylinder_vec, distance);
 	res[0] = vec3_add(cylinder_vec[0], vec3_scalar_mult(cylinder_vec[1], m));

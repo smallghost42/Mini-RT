@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 08:31:05 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/02 08:25:40 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 09:51:11 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,11 +63,9 @@ t_vec3	ray_intersection_pt(t_ray ray, double distance)
 t_vec3	pt_to_lightvec(t_light *light, t_ray ray, t_hit_pt *hit_pt)
 {
 	t_vec3	light_pos;
-	t_shape	*shape;
 	t_vec3	intersected_pt;
 	double	distance;
 
-	shape = hit_pt->shape;
 	distance = hit_pt->distance;
 	light_pos = light->position;
 	intersected_pt = ray_intersection_pt(ray, distance);

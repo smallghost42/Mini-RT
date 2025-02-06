@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/01 08:38:30 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/05 15:29:57 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 09:52:09 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,8 +40,7 @@ t_color	add_diffuse_light(t_light *light, t_color obj_color, double brightness)
 	return (color);
 }
 
-t_color	join_shade_color(t_data *data, t_hit_pt *hit_pt, double shiness,
-		double brightness)
+t_color	join_shade_color(t_data *data, t_hit_pt *hit_pt, double brightness)
 {
 	t_color	rcolor;
 	t_color	new_color;
@@ -62,13 +61,11 @@ int	get_shade_lighting(t_data *data, t_ray ray, t_hit_pt *hit_pt,
 {
 	t_color	color;
 	t_vec3	lightvec;
-	double	shade_coef;
 	double	bright_coef;
 
-	shade_coef = 0;
 	lightvec = pt_to_lightvec(data->light, ray, hit_pt);
 	bright_coef = get_diffuse_brightness(lightvec, hit_pt->normal_vec);
-	color = join_shade_color(data, hit_pt, shade_coef, bright_coef);
+	color = join_shade_color(data, hit_pt, bright_coef);
 	color = color_scalar_mult(color, sh_coef);
 	return (join_color(color));
 }

@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/01 10:31:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/05 15:32:37 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 09:49:19 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ t_color	add_diffuse_light(t_light *light, t_color obj_color, double brightness)
 	return (color);
 }
 
-t_color	add_specular_light(t_light *light, t_color obj_color, double shiness)
+t_color	add_specular_light(t_light *light, double shiness)
 {
 	double	ratio;
 	t_color	color;

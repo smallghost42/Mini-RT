@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/07 20:49:52 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/25 04:48:55 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 09:50:52 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int	init_mlx(t_scene *scene)
 	return (0);
 }
 
-int	add_data(int argc, char **argv, t_scene *scene)
+int	add_data(char **argv, t_scene *scene)
 {
 	t_data	*data;
 	int		parse_error;
@@ -63,7 +63,7 @@ int	main(int argc, char **argv)
 		ft_putstr_fd("Error: invalid number of argument!\n", 2);
 		exit(EXIT_FAILURE);
 	}
-	add_data(argc, argv, &scene);
+	add_data(argv, &scene);
 	init_mlx(&scene);
 	render_scene(&scene);
 	print_direction();

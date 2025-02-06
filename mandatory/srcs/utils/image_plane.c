@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/12 09:54:34 by trazanad          #+#    #+#             */
-/*   Updated: 2025/01/23 15:22:08 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 09:54:24 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,12 +30,8 @@ double	get_x_projected(int x, int fov)
 
 double	get_y_projected(int y, int fov)
 {
-	double	aspect_ratio;
 	double	viewport_height;
-	double	viewport_width;
 
-	aspect_ratio = get_aspect_ratio();
 	viewport_height = 2.0 * tan((fov * PI / 180.0) / 2.0);
-	viewport_width = viewport_height / aspect_ratio;
 	return ((1.0 - 2.0 * (y / (double)WIN_HEIGHT)) * viewport_height / 2.0);
 }

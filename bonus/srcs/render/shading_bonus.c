@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 08:44:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/05 15:33:15 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 09:49:57 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ t_color	join_shade_color(t_light *light, t_hit_pt *hit_pt, double shiness,
 
 	rcolor = get_default_color(hit_pt->shape);
 	color[0] = add_diffuse_light(light, rcolor, brightness);
-	color[1] = add_specular_light(light, rcolor, shiness);
+	color[1] = add_specular_light(light, shiness);
 	new_color.t = 1;
 	new_color.r = fmin(color[0].r + color[1].r, 255);
 	new_color.g = fmin(color[0].g + color[1].g, 255);

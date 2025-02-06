@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/01 22:48:54 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/05 09:08:32 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/06 09:52:57 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ t_vec3			pt_to_lightvec(t_light *light, t_ray ray, t_hit_pt *hit_pt);
 /*render*/
 int				render_scene(t_scene *scene);
 void			select_object(int x, int y, t_scene *scene);
-int				is_obj_shadowed(t_data *data, t_ray ray, t_hit_pt **hit_pt);
+int				is_obj_shadowed(t_data *data, t_hit_pt **hit_pt);
 
 /*shading*/
 int				get_shade_lighting(t_data *data, t_ray ray, t_hit_pt *hit_pt,
