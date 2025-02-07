@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   texture.c                                          :+:      :+:    :+:   */
+/*   texture_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/06 15:23:12 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/06 15:32:50 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/07 10:30:30 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ t_color	get_color_at(t_scene *scene, int x, int y)
 	y = y % scene->h_image;
 	pixel_pos = (y * params[1]) + (x * (params[0] / 8));
 	c = *(int *)(data + pixel_pos);
+	color.t = 1;
 	color.r = (c >> 16) & 0XFF;
 	color.g = (c >> 8) & 0XFF;
 	color.b = c & 0XFF;
