@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/07 13:28:27 by ferafano          #+#    #+#             */
-/*   Updated: 2025/02/03 04:35:11 by ferafano         ###   ########.fr       */
+/*   Updated: 2025/02/07 09:32:49 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,17 +38,17 @@ int	ft_valid_int(const char *str)
 
 int	ft_atoi(const char *nptr)
 {
-	int	paire;
+	int	pair;
 	int	nb;
 
 	nb = 0;
-	paire = nb;
+	pair = nb;
 	while ((*nptr >= 9 && *nptr <= 13) || *nptr == 32)
 		nptr++;
 	while (*nptr == '+' || *nptr == '-')
 	{
 		if (*nptr == '-')
-			paire++;
+			pair++;
 		nptr++;
 		if (*nptr == '+' || *nptr == '-')
 			return (0);
@@ -59,7 +59,7 @@ int	ft_atoi(const char *nptr)
 		nb += *nptr - 48;
 		nptr++;
 	}
-	if (!(paire % 2))
+	if (!(pair % 2))
 		return (nb);
 	return (-nb);
 }

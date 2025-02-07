@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 08:44:35 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/06 10:53:15 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/07 09:34:48 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ int	get_shadowed(t_data *data, t_hit_pt *hit_pt, t_vec3 to_light)
 {
 	t_ray	ray_2;
 	t_vec3	pos;
-	int		pt_light;
+	double	pt_light;
 	int		is_shadowed;
 
 	pos = vec3_scalar_mult(hit_pt->normal_vec, EPSILON);
@@ -59,11 +59,11 @@ t_color	get_point_color(t_data *data, t_ray ray, t_light *light,
 {
 	t_vec3	l_vec;
 	t_vec3	to_light;
-	t_color	color[2];
+	t_color	color;
 	double	coef[2];
 	int		is_shadowed;
 
-	color[0] = create_color(0, 0, 0);
+	color = create_color(0, 0, 0);
 	to_light = vec3_substract(light->position, hit_pt->pt);
 	is_shadowed = get_shadowed(data, hit_pt, to_light);
 	l_vec = vec3_normalize(to_light);
@@ -71,11 +71,10 @@ t_color	get_point_color(t_data *data, t_ray ray, t_light *light,
 	coef[1] = 0;
 	if (!is_shadowed)
 		coef[1] = get_shiness(l_vec, hit_pt->normal_vec, ray);
-	color[1] = join_shade_color(light, hit_pt, coef[1], coef[0]);
+	color = join_shade_color(light, hit_pt, coef[1], coef[0]);
 	if (is_shadowed)
-		color[1] = color_scalar_mult(color[1], SHADOW_COEF);
-	color[0] = sum_color(color[0], color[1]);
-	return (color[0]);
+		color = color_scalar_mult(color, SHADOW_COEF);
+	return (color);
 }
 
 int	get_object_color(t_scene *scene, t_ray ray, t_hit_pt **hit_pt)

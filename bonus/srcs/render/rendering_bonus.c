@@ -6,7 +6,7 @@
 /*   By: trazanad <trazanad@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/08 07:40:16 by trazanad          #+#    #+#             */
-/*   Updated: 2025/02/06 15:35:16 by trazanad         ###   ########.fr       */
+/*   Updated: 2025/02/07 09:32:20 by trazanad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,6 @@ int	pixel_color(t_scene *scene, t_ray ray, t_hit_pt **hit_pt)
 		return (-1);
 	(*hit_pt)->distance = distance;
 	(*hit_pt)->pt = ray_intersection_pt(ray, distance);
-	update_hit_pt(scene, hit_pt, ray, data->light);
 	default_color = create_color(0, 0, 0);
 	if (scene->texture)
 		default_color = get_default_color(scene->selected_obj);
